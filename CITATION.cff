@@ -21,7 +21,7 @@ authors:
   - family-names: "Delgado"
     given-names: "Iris"
     orcid: "https://orcid.org/0000-0002-7021-3357"
-repository-code: "https://github.com/USERNAME/epof-odiseas-diagnosticas-paper"
+repository-code: "https://github.com/gear-go/epof-odiseas-diagnosticas-paper"
 version: "0.3"
 date-released: "2026-04-28"
 license: "LicenseRef-Pending"
