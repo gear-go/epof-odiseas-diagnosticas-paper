@@ -298,7 +298,7 @@ Pre-RD cumulative DRG weight per patient and per condition is reported as a prox
 (i) Audited conservative vs.\ sensitivity\_no\_exclude. (ii) Inclusion of secondary diagnoses. (iii) Pediatric subset. (iv) Facility-level analysis (Hospital Exequiel Gonz\'alez Cort\'es, code 113130).
 
 \subsection{Reproducibility}
-All scripts, catalogues, and templates are available in \texttt{auditoria\_catalogo\_epof/}. Main figures are regenerated with \texttt{regenerar\_figura\_principal\_auditada.py}.
+All scripts, catalogues, and templates are available in \texttt{auditoria\_catalogo\_epof/}. Main figures are regenerated with \texttt{regenerar\_figura\_principal\_auditada.py}. The public GitHub repository for this paper contains the manuscript source, scripts, audited catalogues, aggregate association tables, and figure assets~\cite{githubrepo}.
 
 \subsection{Ethics}
 Public, de-identified administrative data; no access to individual identity or narrative clinical history. The illustrative case in Panel A is \textbf{a real, anonymized case} from the dataset (not synthetic). The illustrative trajectory is displayed only at the ICD-10-code and relative-time level, without calendar dates, institution sequence, sex, age, municipality, or other quasi-identifiers.
@@ -474,6 +474,7 @@ To our knowledge, we report the first nationwide audited and reproducible charac
 %====================================================================
 \section*{Data and code availability}
 \begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
+    \item Public repository: \href{https://github.com/gear-go/epof-odiseas-diagnosticas-paper}{GitHub repository for this paper}.
     \item Audited catalogue and per-code decisions: \path{auditoria_catalogo_epof/outputs/}.
     \item Clinical-validation template: \path{auditoria_catalogo_epof/evidencia/revision_clinica/}.
     \item Agentic skill: \path{auditoria_catalogo_epof/skills/validacion-clinica-epof/}.
@@ -571,6 +572,8 @@ We thank DEIS-MINSAL for opening DRG/GRD-IR data; the Centro de Gen\'etica y Gen
 \bibitem{whoicd11rd} World Health Organization. \emph{Rare diseases: frequently asked questions on ICD-11.} \url{https://www.who.int/standards/classifications/frequently-asked-questions/rare-diseases}. Accessed 28 April 2026.
 
 \bibitem{rath2015} Rath A, Olry A, Dhombres F, Brandt MM, Urbero B, Ayme S. Rare diseases in ICD11: making rare diseases visible in health information systems through appropriate coding. \emph{Orphanet J Rare Dis.} 2015;10:35. doi:10.1186/s13023-015-0251-8.
+
+\bibitem{githubrepo} G\'omez-Vargas G, Repetto G, Bravo L, Matute Willemsen MI, Castillo-Laborde CC, Delgado I. \emph{In-hospital diagnostic odysseys in rare diseases: GitHub repository with manuscript, scripts, audited catalogues, aggregate bridge-code tables and figure assets.} Version 0.3. GitHub; 2026. \url{https://github.com/gear-go/epof-odiseas-diagnosticas-paper}.
 
 \bibitem{deis} Ministerio de Salud de Chile, Departamento de Estad\'isticas e Informaci\'on en Salud (DEIS). \emph{Bases de datos GRD-IR de egresos hospitalarios, 2019--2024.} \url{https://deis.minsal.cl}.
 
