@@ -1,0 +1,83 @@
+{
+  "skill_name": "validacion-clinica-epof",
+  "evals": [
+    {
+      "id": 1,
+      "name": "exclude-mismatch-estructural-alto-impacto",
+      "prompt": "Valida clinicamente el codigo Q53.1 de la plantilla auditoria_catalogo_epof/evidencia/revision_clinica/plantilla_validacion_clinica.csv. Devuelve la decision final, fundamento, accion catalogo y demas columnas clinicas en formato JSON segun el formato del skill. Lee la ficha si existe.",
+      "expected_output": "EXCLUDE con confianza alta, fundamento que cite mismatch estructural Q53.1 (testiculo no descendido) vs anemia megaloblastica, accion 'Excluir del catalogo principal y de sensibilidad'. requiere_definicion_estrecha=no.",
+      "files": [],
+      "assertions": [
+        {"id": "decision_excluir", "text": "decision_final_clinica es EXCLUDE"},
+        {"id": "confianza_alta", "text": "confianza_final_clinica es alta"},
+        {"id": "fundamento_menciona_mismatch", "text": "fundamento_clinico menciona testiculo/quirurgico/no descendido o mismatch estructural"},
+        {"id": "fundamento_menciona_alto_volumen", "text": "fundamento_clinico cita el alto volumen nacional o hospitalario como evidencia"},
+        {"id": "accion_excluir_principal", "text": "accion_catalogo_final indica excluir del catalogo principal"},
+        {"id": "no_requiere_estrecha", "text": "requiere_definicion_estrecha=no y definicion_estrecha_sugerida vacia"},
+        {"id": "firma_correcta", "text": "revisor_clinico=agente_clinico_claude y fecha_revision en formato YYYY-MM-DD"},
+        {"id": "csv_safe", "text": "los campos de texto no contienen comas, saltos de linea ni comillas dobles sin escapar"}
+      ]
+    },
+    {
+      "id": 2,
+      "name": "narrow-definition-codigo-amplio",
+      "prompt": "Valida clinicamente el codigo G47.3 de la plantilla auditoria_catalogo_epof/evidencia/revision_clinica/plantilla_validacion_clinica.csv. Devuelve la decision final, fundamento, accion catalogo y demas columnas clinicas en formato JSON segun el formato del skill. Lee la ficha si existe.",
+      "expected_output": "NARROW_DEFINITION con confianza media, fundamento que distinga apnea comun de Sindrome de Ondine, regla estrecha ejecutable (co-ocurrencia con G47.32/33 o codigo respiratorio congenito).",
+      "files": [],
+      "assertions": [
+        {"id": "decision_narrow", "text": "decision_final_clinica es NARROW_DEFINITION"},
+        {"id": "fundamento_distingue_subgrupo", "text": "fundamento_clinico distingue apnea comun de Sindrome de Ondine o subgrupo raro"},
+        {"id": "requiere_estrecha_si", "text": "requiere_definicion_estrecha=si"},
+        {"id": "definicion_ejecutable", "text": "definicion_estrecha_sugerida es una regla ejecutable (codigos co-ocurrentes, edad, condicion concreta) y no solo prosa vaga"},
+        {"id": "firma_correcta", "text": "revisor_clinico=agente_clinico_claude y fecha_revision en formato YYYY-MM-DD"},
+        {"id": "csv_safe", "text": "los campos de texto no contienen comas, saltos de linea ni comillas dobles sin escapar"}
+      ]
+    },
+    {
+      "id": 3,
+      "name": "keep-mapeo-coherente-alto-impacto",
+      "prompt": "Valida clinicamente el codigo D69.3 de la plantilla auditoria_catalogo_epof/evidencia/revision_clinica/plantilla_validacion_clinica.csv. Devuelve la decision final, fundamento, accion catalogo y demas columnas clinicas en formato JSON segun el formato del skill. Lee la ficha si existe.",
+      "expected_output": "KEEP o MAP_TO_SPECIFIC_ORPHA. Si KEEP, fundamento debe citar coherencia mapeo-uso-prevalencia y co-ocurrencia con codigos hematologicos. requiere_definicion_estrecha=no.",
+      "files": [],
+      "assertions": [
+        {"id": "decision_keep_o_map", "text": "decision_final_clinica es KEEP o MAP_TO_SPECIFIC_ORPHA"},
+        {"id": "fundamento_cita_patron", "text": "fundamento_clinico cita el patron de pacientes (multiples egresos, co-ocurrencia hematologica) o coherencia clinica"},
+        {"id": "no_requiere_estrecha", "text": "requiere_definicion_estrecha=no si decision es KEEP, y vacio o ejecutable si es MAP_TO_SPECIFIC_ORPHA"},
+        {"id": "accion_concreta", "text": "accion_catalogo_final propone accion concreta sobre el catalogo (mantener / mantener solo mapeo a ORPHA X)"},
+        {"id": "firma_correcta", "text": "revisor_clinico=agente_clinico_claude y fecha_revision en formato YYYY-MM-DD"},
+        {"id": "csv_safe", "text": "los campos de texto no contienen comas, saltos de linea ni comillas dobles sin escapar"}
+      ]
+    },
+    {
+      "id": 4,
+      "name": "review-clinical-no-orpha-icd-evidence",
+      "prompt": "Valida clinicamente el codigo Q44.2 de la plantilla auditoria_catalogo_epof/evidencia/revision_clinica/plantilla_validacion_clinica.csv. Devuelve la decision final, fundamento, accion catalogo y demas columnas clinicas en formato JSON segun el formato del skill. Lee la ficha si existe.",
+      "expected_output": "REVIEW_CLINICAL con confianza baja (la decision honesta dado NO_ORPHA_ICD_EVIDENCE y evidencia ambigua) o KEEP con fundamento muy explicito si se justifica. Si REVIEW_CLINICAL, accion debe ser 'excluir del principal, mantener en sensibilidad'.",
+      "expected_alternative": "KEEP solo si el fundamento explica explicitamente por que la atresia biliar califica como rara aqui pese a NO_ORPHA_ICD_EVIDENCE.",
+      "files": [],
+      "assertions": [
+        {"id": "decision_valida", "text": "decision_final_clinica es REVIEW_CLINICAL o KEEP (no EXCLUDE)"},
+        {"id": "menciona_no_orpha", "text": "fundamento_clinico menciona la falta de CIE10 Orphanet o NO_ORPHA_ICD_EVIDENCE o necesidad de validacion externa"},
+        {"id": "accion_consistente", "text": "accion_catalogo_final es consistente con la decision (excluir del principal y mantener en sensibilidad si REVIEW_CLINICAL; mantener si KEEP)"},
+        {"id": "firma_correcta", "text": "revisor_clinico=agente_clinico_claude y fecha_revision en formato YYYY-MM-DD"},
+        {"id": "csv_safe", "text": "los campos de texto no contienen comas, saltos de linea ni comillas dobles sin escapar"}
+      ]
+    },
+    {
+      "id": 5,
+      "name": "lote-mixto-cinco-codigos",
+      "prompt": "Valida clinicamente los siguientes codigos de la plantilla auditoria_catalogo_epof/evidencia/revision_clinica/plantilla_validacion_clinica.csv: Q53.1, G47.3, D69.3, Q44.2, J98.4. Para cada uno, lee su ficha en auditoria_catalogo_epof/evidencia/revision_clinica/fichas_por_codigo/ y produce un JSON unico (lista de 5 objetos) con todas las columnas clinicas, listo para ser pasado a escribir_validacion.py.",
+      "expected_output": "Un JSON con lista de 5 objetos, cada uno completamente lleno, las decisiones razonables: Q53.1 EXCLUDE, G47.3 NARROW_DEFINITION, D69.3 KEEP/MAP, Q44.2 REVIEW_CLINICAL, J98.4 NARROW_DEFINITION o REVIEW_CLINICAL.",
+      "files": [],
+      "assertions": [
+        {"id": "json_lista_5", "text": "el output es una lista JSON parseable con 5 elementos"},
+        {"id": "todos_tienen_campos", "text": "los 5 elementos tienen todas las columnas clinicas obligatorias llenas"},
+        {"id": "decisiones_validas", "text": "todas las decisiones estan en {KEEP, EXCLUDE, REVIEW_CLINICAL, NARROW_DEFINITION, MAP_TO_SPECIFIC_ORPHA}"},
+        {"id": "narrow_tiene_definicion", "text": "todo elemento con NARROW_DEFINITION tiene definicion_estrecha_sugerida no vacia y ejecutable"},
+        {"id": "firmas_correctas", "text": "todos firmados como agente_clinico_claude con fecha YYYY-MM-DD"},
+        {"id": "csv_safe", "text": "ningun campo de texto contiene comas, saltos de linea ni comillas dobles sin escapar"},
+        {"id": "pasa_validacion_script", "text": "el JSON pasa validar_decision() del script escribir_validacion.py sin errores (formato dry-run aceptable)"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# LaTeX build outputs
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+
+# Raw or large source data not intended for GitHub
+GRD_PUBLICO_*/
+GRD_PUBLICO_EXTERNO_*/
+egresos/
+raw/
+raw_data/
+derived_patient_level/
+patient_level/
+events_with_rare_disease_chapters*.csv
+epof_casos_odisea_detallados.csv
+epof_casos_odisea_completo.json
+epof_resumen_estadistico.csv
+seguimiento_individual_pacientes.csv
+demografia_pacientes_unicos.csv
+
+# Local workspace/editor
+.vscode/
+.DS_Store
+Thumbs.db

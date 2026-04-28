@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+title: "In-hospital diagnostic odysseys in rare diseases: a nationwide audited Orphanet--ICD-10--DRG analysis in Chile, 2019--2024"
+message: "If you use this repository, please cite the manuscript and this software/data repository."
+type: software
+authors:
+  - family-names: "Gomez-Vargas"
+    given-names: "German"
+    orcid: "https://orcid.org/0000-0001-9298-9116"
+  - family-names: "Repetto"
+    given-names: "Gabriela"
+    orcid: "https://orcid.org/0000-0003-0120-5684"
+  - family-names: "Bravo"
+    given-names: "Loreto"
+    orcid: "https://orcid.org/0000-0001-7299-9317"
+  - family-names: "Matute Willemsen"
+    given-names: "Maria Isabel"
+    orcid: "https://orcid.org/0000-0002-6288-4601"
+  - family-names: "Castillo-Laborde"
+    given-names: "Carla C."
+    orcid: "https://orcid.org/0000-0001-6004-5882"
+  - family-names: "Delgado"
+    given-names: "Iris"
+    orcid: "https://orcid.org/0000-0002-7021-3357"
+repository-code: "https://github.com/USERNAME/epof-odiseas-diagnosticas-paper"
+version: "0.3"
+date-released: "2026-04-28"
+license: "LicenseRef-Pending"
+keywords:
+  - rare diseases
+  - diagnostic odyssey
+  - ICD-10
+  - Orphanet
+  - DRG
+  - Chile
+  - administrative data

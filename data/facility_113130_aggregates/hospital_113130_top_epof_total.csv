@@ -1,0 +1,113 @@
+epof_codigo,eventos,pacientes,peso_promedio,nombre_catalogo
+Q17.2,60,39,1.1065116666666666,Microtia
+D69.3,43,35,1.142260465116279,Síndrome de Evans (+1 mapeo)
+D69.0,41,35,1.048819512195122,Púrpura de Henoch-Schönlein / vasculitis IgA
+D57.0,41,20,0.7765243902439024,Drepanocitosis
+D76.1,16,9,3.02600625,Linfohistiocitosis hemofagocítica
+E84.9,14,10,1.85395,Fibrosis quística
+Q44.2,13,10,2.5231846153846154,Atresia biliar
+E74.3,11,1,1.0962,Malabsorción de glucosa-galactosa (+1 mapeos)
+P27.1,11,11,5.178381818181818,Displasia broncopulmonar
+I15.1,8,6,0.5672625,Síndrome de Liddle
+D58.0,8,7,1.639475,Esferocitosis hereditaria
+Q74.1,8,8,1.18735,Síndrome de rotula parva
+Q70.4,8,8,0.697075,Sindactifia mesoaxial sinostótica con reducción de las falanges
+D50.8,8,8,0.5199875,Síndrome IRIDA
+M30.3,7,7,0.8606571428571428,Enfermedad de Kawasaki.
+D57.1,6,4,0.5629333333333334,Drepanocitosis
+K52.8,6,3,0.6692,Colitis colagenosa (+3 mapeos)
+Q25.1,6,5,1.7926499999999999,Coartación atípica de aorta
+I27.0,6,2,1.65555,Hipertensión Arterial Pulmonar Heredable (+1 mapeos)
+G81.9,6,6,0.7790666666666667,Hemiplejia alternante familiar nocturna benigna infantil
+D80.5,5,1,1.27396,Deficiencia de UNG
+Q79.3,5,3,5.39238,Gastrosquisis
+Q27.3,5,4,0.66334,Síndrome de Cobb
+Q79.0,5,5,4.42176,Hernia diafragmática
+D69.4,5,5,1.1261199999999998,"Macrotrombocitopenia con formación anómala de proplaquetas, autosómica dominante (+2 mapeos)"
+D82.3,5,3,1.4070399999999998,"Deficiencia de XLP1, SH2D1A (+1 mapeos)"
+G72.4,5,2,0.652,Miopatia necrotizante inmunomediada.
+D18.1,4,3,1.098825,Malformación linfática
+Q18.8,4,4,1.03525,Síndrome branquio-óculo-facial
+E16.1,4,3,0.9012,Hipoglucemia hiperinsulinémica persistente de la infancia (+1 mapeos)
+Q28.2,4,4,1.813625,Fistula arteriovenosa cerebral
+N04.8,4,4,2.4045750000000004,Síndrome de Pierson (+1 mapeos)
+M33.0,4,2,1.594,Dermatomiosilis
+K75.8,4,4,1.315375,Pseudotumor inflamatorio del higado
+Q67.4,4,4,2.2255,Síndrome de Bencze
+Q43.8,4,2,1.396375,Hipoperistaltismo intestinal - microcolon - hidronefrosis (+2 mapeos)
+Q85.8,4,3,0.99105,"Autismo, mancha en vino de Oporto (+7 mapeos)"
+Q68.1,4,4,0.761425,Síndrome de Banki (+2 mapeos)
+H50.8,3,3,0.4740666666666667,Sindrome de Duane (+1 mapeos)
+I77.8,3,3,0.7638333333333334,Vasculopatia cerebrorretiniana (+1 mapeos)
+D76.3,3,3,1.0185000000000002,Histiocitosis azul marino (+5 mapeos)
+E25.0,3,3,0.5285333333333334,Hiperplasia suprarrenal congénita (+1 mapeos)
+E23.2,3,3,0.7636333333333334,Diabetes Insípida central
+Q25.4,3,3,1.4383333333333332,Interrupción del arco aótico
+E83.1,3,2,0.8209,Hemocromatosis neonata!
+D18.0,3,3,0.48069999999999996,Hemangiomatosis neonatal difusa (+2 mapeos)
+D12.6,3,3,0.4028666666666667,Poliposis adenomatosa familiar (+3 mapeos)
+C96.0,3,1,1.3348000000000002,Enfermedad de Letterer-Siwe (+1 mapeos)
+Q30.8,3,3,1.1433,Craniorrinia
+Q33.8,3,3,1.582,Enfisema lobar congénito (+1 mapeos)
+Q79.2,3,3,0.6809,Onfalocele
+Q32.1,3,3,4.849333333333333,Agenesia traqueal (+1 mapeos)
+H26.0,2,2,0.24185,Hiperferritinemia hereditaria con cataratas congénitas (+1 mapeos)
+Q38.0,2,2,0.73135,Síndrome de Van Der Woude
+J98.4,2,2,2.7231,Linfangioleiomiomatosis
+D61.0,2,2,0.8715499999999999,AD-DKC (Mutacion en TINF2) (+3 mapeos)
+Q82.5,2,2,0.56795,Nevus poroqueratósico del ostio y conducto dérmico ectinos (+2 mapeos)
+Q28.8,2,2,1.8052000000000001,Anomalías cardíacas - heterotaxia
+Q70.9,2,2,1.2861,Sinfalangismo distal (+1 mapeos)
+Q78.0,2,2,0.87005,Osteogénesis imperfecta (+3 mapeos)
+Q89.7,2,2,1.0654,Sindrome de Cantrell Haller Ravitsch (+1 mapeos)
+Q10.3,2,2,0.37045,Lipoma nasopalpebral - coloboma - telecanto
+G37.8,2,2,6.266,Esclerosis múltiple - ictiosis - deficiencia del factor VIII (+1 mapeos)
+G04.8,2,2,1.85175,Encefalitis focal de Rasmussen (+1 mapeos)
+G12.0,2,1,8.762599999999999,Atrofia muscular espinal proximal (+1 mapeos)
+K10.8,2,2,2.0826,Querubismo (mutación en SH3BP2)
+Q30.0,2,2,5.9875,Atresia de coanas
+K75.4,2,2,0.4673,Hepatitis crónica autoinmune
+E76.2,1,1,5.8207,Mucopolisacaridosis tipo 3 (+5 mapeos)
+E71.0,1,1,5.8207,Enfermedad de orina con olor a jarabe de arce
+F80.1,1,1,0.5829,Disfasia congénita familiar
+F95.2,1,1,0.7126,Sindrome de Tourette
+E70.0,1,1,5.8207,Fenilcetonuria
+E70.2,1,1,1.0355,Alcaptonuria - (+2 mapeos)
+D58.8,1,1,0.6113,Estomatocitosis hereditaria con hematies hiperhidratados (+2 mapeos)
+D68.4,1,1,1.1753,Enfermedad de Von Willebrand adquirida
+D47.1,1,1,1.3348,Mielofibrosis con metaplasia mielocitoide
+A48.3,1,1,2.1123,Síndrome de Shock estafilococico toxico
+E80.5,1,1,3.6061,Síndrome de Criqler-Najjar
+E88.2,1,1,1.2157,Lipomatosis encefalocraneocutánea
+I45.6,1,1,0.4325,Taquiarritmia atrial con intervalo PR corto
+G04.0,1,1,1.1823,Encefalomielitis Aguda Diseminada
+Q26.8,1,1,1.0109,Síndrome de la cimitarra
+Q04.6,1,1,0.6116,Esquisencefalia
+N25.8,1,1,1.7605,Enfermedad de Dent (+2 mapeos)
+N31.8,1,1,0.9556,Síndrome de Ochoa
+Q07.8,1,1,0.6116,Anosmia congénita aislada (+1 mapeos)
+Q22.5,1,1,1.0109,Malformación de Ebstein
+L95.8,1,1,0.875,Arteiiris temporal juvenil
+L90.8,1,1,0.2737,Atrofoderma lineal de Moulin
+M33.2,1,1,1.6884,Polimiositis
+M35.2,1,1,0.6509,Enfermedad de Behget
+N32.8,1,1,0.6255,Malacoplasia
+N36.8,1,1,0.8776,Malacoplasia
+K75.9,1,1,1.2231,Colanqitis esclerosante primaria
+K76.5,1,1,1.2231,Enfermedad veno-oclusiva hepática (+1 mapeos)
+Q76.3,1,1,2.8933,Enfermedad de Erdheim-Chester
+Q75.1,1,1,0.481,Disostosis acro fronto facio nasal (+1 mapeos)
+Q71.8,1,1,0.9463,Síndrome ulnar-mamario (+1 mapeos)
+Q64.0,1,1,0.8753,Anemia sideroblastica ligada al cromosoma X (+1 mapeos)
+Q63.8,1,1,1.303,"Megacalicosis, congénita"
+Q41.0,1,1,1.5979,Atresia duodenal
+Q78.9,1,1,0.8627,Displasia esquelética no especificada
+Q82.1,1,1,0.4463,Xeroderma pigmentoso
+Q84.0,1,1,0.4259,Hipotricosis hereditaria de Mane Unna (+1 mapeos)
+Q83.8,1,1,0.9951,Deficiencia de CD19 (+1 mapeos)
+Q85.0,1,1,0.0787,Neurofibromatosis tipo 2 (+1 mapeos)
+Q84.6,1,1,0.0787,Síndrome de Cooks (+1 mapeos)
+Q85.1,1,1,0.7126,Esclerosis tuberosa
+Q89.0,1,1,0.7771,Asplenia congénita aislada (Mutación in RPSA)
+Q96.9,1,1,0.5267,Síndrome de Turner
+Q99.1,1,1,0.3707,Disgenesia gonadal anomalias múltiples (+2 mapeos)

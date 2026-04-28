@@ -1,0 +1,579 @@
+% Preprint RD diagnostic odysseys Chile 2019-2024
+% Template: Springer Nature LaTeX-compatible (article.cls + Springer-like styling).
+% Portable to sn-jnl.cls v3.1 for OJRD submission (paste body into sn-article.tex).
+% Compile: pdflatex preprint_epof_odiseas_v2 && bibtex preprint_epof_odiseas_v2 && pdflatex x2
+
+\documentclass[11pt,a4paper]{article}
+
+% --- Encoding & language ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+
+% --- Layout ---
+\usepackage[margin=2.4cm,top=2.4cm,bottom=2.4cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+% --- Typography (Springer-like) ---
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{titling}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+% --- Math, symbols, tables ---
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+
+% --- Graphics ---
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+
+% --- Lists, links, color ---
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\usepackage{xcolor}
+\definecolor{snblue}{RGB}{0,84,166}
+\usepackage[colorlinks=true,linkcolor=snblue,citecolor=snblue,urlcolor=snblue]{hyperref}
+
+% --- Lines (medRxiv reviewer-friendly) ---
+\usepackage{lineno}
+\linenumbers
+
+% --- Header/footer ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\thepage}
+\fancyhead[L]{\footnotesize G\'omez-Vargas et al.\ -- In-hospital RD diagnostic odysseys Chile (audited DRG 2019--2024)}
+\fancyhead[R]{\footnotesize Preprint v0.3}
+
+% Lightweight ORCID hyperlink (no orcidlink package required)
+\providecommand{\orcidlink}[1]{\href{https://orcid.org/#1}{\textcolor{snblue}{\textsuperscript{\textsc{iD}}}}}
+
+% --- Title ---
+\title{\bfseries In-hospital diagnostic odysseys in rare diseases: a nationwide audited Orphanet--ICD-10--DRG analysis in Chile, 2019--2024}
+
+\author{%
+Germ\'an G\'omez-Vargas\textsuperscript{1,*}\orcidlink{0000-0001-9298-9116} \and
+Gabriela Repetto\textsuperscript{2}\orcidlink{0000-0003-0120-5684} \and
+Loreto Bravo\textsuperscript{1}\orcidlink{0000-0001-7299-9317} \and
+Mar\'ia Isabel Matute Willemsen\textsuperscript{3}\orcidlink{0000-0002-6288-4601} \and
+Carla C.\ Castillo-Laborde\textsuperscript{3}\orcidlink{0000-0001-6004-5882} \and
+Iris Delgado\textsuperscript{3}\orcidlink{0000-0002-7021-3357}%
+}
+\date{Preprint v0.3 \quad \textemdash\quad \today}
+\graphicspath{{../figures/main/}{../figures/supplementary/}}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{fancy}
+
+\noindent\textsuperscript{1} Instituto de Data Science, Facultad de Ingenier\'ia, Universidad del Desarrollo, Santiago, Chile.\\
+\textsuperscript{2} Centro de Gen\'etica y Gen\'omica, Instituto de Ciencias e Innovaci\'on en Medicina (ICIM), Facultad de Medicina, Cl\'inica Alemana -- Universidad del Desarrollo, Santiago, Chile.\\
+\textsuperscript{3} Centro de Epidemiolog\'ia y Pol\'iticas de Salud, Facultad de Medicina, Cl\'inica Alemana -- Universidad del Desarrollo, Santiago, Chile.\\
+\textsuperscript{*} Corresponding author: \href{mailto:gagomez@udd.cl}{gagomez@udd.cl}.\\
+\emph{Affiliations are provisional and to be confirmed by each co-author before formal submission.}
+
+\bigskip
+
+%====================================================================
+% Graphical abstract (full width, no figure number, on title page)
+\begin{center}
+\includegraphics[width=\linewidth]{Summary_abstract_gemini.png}\\[2pt]
+{\footnotesize\emph{Graphical abstract. An audited, agentic Orphanet--ICD-10 catalogue: the first reproducible national operational definition of rare disease for Latin American administrative data.}}
+\end{center}
+
+\bigskip
+
+%====================================================================
+\begin{abstract}\noindent
+\textbf{Background.} Rare diseases (RD; \emph{enfermedades poco frecuentes}, EPoF, in Chilean policy terminology) collectively affect 3.5--5.9\% of the population and are associated with long diagnostic trajectories. Chile lacks a reproducible national operational definition for identifying RD in administrative hospital data.
+
+\textbf{Methods.} We conducted a retrospective observational analysis of closed inpatient stays from Chile's Diagnosis-Related Groups system (DRG; Chilean GRD-IR, IR-29301 version) released by the Department of Health Statistics and Information (\emph{Departamento de Estad\'isticas e Informaci\'on de Salud}, DEIS) of the Chilean Ministry of Health (MINSAL) for 2019--2024 ($\approx 2{,}864{,}596$ analyzed events). We constructed a Chilean Orphanet--ICD-10 homologation and audited it through an agentic human-in-the-loop pipeline, yielding a conservative RD operational catalogue (434 final ICD-10 codes in the \texttt{KEEP + MAP\_TO\_SPECIFIC\_ORPHA} scenario). RD-coded discharges were labeled as observed in-hospital odysseys when at least one prior inpatient discharge existed for the same patient. We quantified prior events, DRG-observed in-hospital trajectory time, nonspecific prior diagnoses, DRG weight, and bridge-code associations. Bridge-code enrichment was estimated using patient-level Fisher exact tests with Benjamini--Hochberg false-discovery correction; event-level estimates were retained as sensitivity analyses.
+
+\textbf{Results.} The audited conservative catalogue identified 42{,}445 main RD-coded events in 34{,}632 patients, including 16{,}300 observed in-hospital odyssey cases in 11{,}566 unique patients across 304 RD entities. Median DRG-observed in-hospital trajectory time to RD-coded diagnosis was 129 days, and mean prior events per odyssey was 5.8. Bridge-code analysis identified statistically enriched administrative trajectory signals, including K85.x $\rightarrow$ K86.1, N04.9 $\rightarrow$ N04.8, and Z51.1 $\rightarrow$ C40.2. These signals varied in interpretation, including clinically plausible precursors, diagnostic refinement, and care-process bridges. The Odyssey Index reordered conditions relative to raw prior-event counts, separating high-volume entities from stronger trajectory signatures.
+
+\textbf{Conclusions.} To our knowledge, we provide the first nationwide audited and reproducible characterization of in-hospital RD diagnostic odysseys in Latin America using administrative hospital data. The framework supports trajectory surveillance, registry design, quality-control analyses, and prioritization of candidate signals for prospective clinical validation under Chile's Law 21{,}743. Bridge-code associations should be interpreted as statistically enriched administrative signals, not as validated causal or clinical pathways.
+
+\smallskip
+\noindent\textbf{Keywords:} Rare diseases; diagnostic odyssey; ICD-10; Orphanet; DRG; administrative data; Chile; bridge codes; agentic auditing.
+\end{abstract}
+
+%====================================================================
+\section{Introduction}\label{sec:intro}
+
+\paragraph{RD as a public health problem.}
+Rare diseases (RD) are individually rare but collectively affect 3.5--5.9\% of the population~\cite{nguengang2020}. More than 6{,}000 distinct entities have been recognized; $\sim$80\% are genetic and $\sim$70\% have pediatric onset~\cite{nguengang2020,faye2024}. Their chronic and disabling nature creates a substantial burden on health systems, families, and labor participation~\cite{rarediseaseuk2016,repetto2017}.
+
+\paragraph{Diagnostic delay as a measurable clinical event.}
+The pan-European Rare Barometer survey (Faye et al.\ 2024; n = 6{,}507 in 41 countries) reported a median total diagnostic time of \textbf{4.7 years}, with 56\% of patients diagnosed more than 6 months after first medical contact~\cite{faye2024}. The diagnostic odyssey has been qualitatively well described, including in Chile by Cabieses, Obach, Roberts and Repetto (2025)~\cite{cabieses2025}, but it remains poorly quantified at the population level, particularly in Latin America.
+
+\paragraph{Trajectories from administrative data.}
+Population-wide registries enable temporal trajectory mining~\cite{jensen2014,giannoula2018}. Algorithmic search (Ediae et al.\ \emph{ThinkRare} 2025) and agentic LLM systems with traceable reasoning (Zhao et al.\ \emph{DeepRare} 2026) are emerging as diagnostic copilots~\cite{ediae2025,zhao2026}. In Latin America, however, this approach has not been systematically applied to RD using administrative data.
+
+\paragraph{Chilean regulatory context: the new Law ERPOH (Law 21{,}743).}
+In May 2025, Chile enacted \textbf{Law 21{,}743 -- Law ERPOH}, the country's first explicit national regulatory framework for rare, orphan or infrequent diseases~\cite{leyerpoh}. The law (a) formally defines a rare disease as one with prevalence below 1 per 2{,}000 inhabitants (Art. 2); (b) creates a \emph{Technical Advisory Commission on Rare Diseases} (Art. 4); (c) instructs the Ministry of Health to maintain an up-to-date \emph{national list of rare diseases} with biennial validity (Art. 5); and (d) creates a \emph{National Registry of persons with rare diseases} (Art. 6), regulated by a technical norm (Decree 1 Exento, Chilean Ministry of Health [MINSAL], Feb 2026). This framework creates an institutional need for reproducible operational definitions, registry-compatible analytics and transparent evidence-generation procedures. The present work addresses the administrative-data component of that need, without replacing the prevalence assessment, ministerial validation, physician-confirmed diagnosis or consent-based enrolment required for formal implementation. Law 21{,}743 now provides the central disease-specific regulatory framework for Chilean rare-disease policy, while Law 20{,}850 (\emph{Ricarte Soto})~\cite{leyrs} continues to govern high-cost coverage for a subset of conditions. These legal developments are preceded and accompanied by earlier and parallel national efforts, including the country position statement~\cite{encina2019}, Repetto's editorial perspective~\cite{repetto2017}, the Goic et al. proposal for a National Plan for Rare Diseases~\cite{plannacional}, and the institutional development of the Ministry of Health's National Office for Complex Chronic Conditions and Rare Diseases (\emph{Oficina Nacional de Condiciones Cr\'onicas Complejas y Enfermedades Poco Frecuentes}), which has also contributed to national planning in this field~\cite{minsaloficina}.
+
+\paragraph{Specific gap.}
+Avila and Mart\'inez characterized rare-disease mortality in Chile from 2002 to 2017 using mortality records from the Department of Health Statistics and Information (\emph{Departamento de Estad\'isticas e Informaci\'on de Salud}, DEIS) of the Chilean Ministry of Health, and explicitly noted the absence of a Chilean operational definition, reusing a Colombian homologation~\cite{avila2022}. The complementary morbidity side---longitudinal in-hospital diagnostic trajectories based on a Chilean-built, audited Orphanet--ICD-10--DRG catalogue---has not been developed at national scale.
+
+\paragraph{Aims.}
+We aim to (i) build an audited Orphanet--ICD-10--DRG operational catalogue for identifying RD-coded discharges in Chilean administrative data; (ii) characterize, at national scale in Latin America, the observed in-hospital diagnostic-trajectory signature; and (iii) release a reproducible agentic auditing pipeline with human-in-the-loop, in line with Line 1 of the Chilean National Plan and complementary to ThinkRare and DeepRare.
+
+%====================================================================
+\section{Scientific contribution (explicit)}\label{sec:contribution}
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{To our knowledge, the first audited operational RD catalogue for administrative data in Latin America.}
+We publish a Chilean Orphanet--ICD-10 homologation (2{,}247 diseases, 99.9\% mapping success) audited via prioritization by epidemiological impact and mapping risk; five-state agentic classification (KEEP, MAP, NARROW, REVIEW, EXCLUDE); and human clinical review per code (357 priority codes validated). Output: a conservative catalogue (434 codes, 701 rows) and a sensitivity catalogue, both open. This addresses an explicit gap noted by Avila \& Mart\'inez (2022).
+
+\item \textbf{To our knowledge, the first nationwide systematic characterization of in-hospital RD diagnostic odysseys in Latin America.}
+Unlike Avila 2022, which covered cross-sectional mortality, this work describes the longitudinal pre-diagnostic trajectory: 16{,}300 odysseys in 11{,}566 unique patients over 304 rare entities, with metrics for time, complexity and intra-hospital resource use.
+
+\item \textbf{Quantitative identification of bridge codes with false-discovery control.}
+We formally define a \emph{bridge code} as the immediately prior inpatient primary ICD-10 code before an RD-coded discharge and quantify the association at the patient level (primary) and event level (sensitivity) via Fisher exact + Benjamini--Hochberg, with Haldane--Anscombe correction in zero cells. We report 81 \emph{no same-code} significant associations ($q<0.05$, support $\geq 10$ patients), including candidate administrative trajectory signals such as acute pancreatitis (K85.x) $\rightarrow$ hereditary chronic pancreatitis (K86.1) and unspecified nephrotic syndrome (N04.9) $\rightarrow$ specific nephrotic syndrome / Pierson syndrome mappings (N04.8).
+
+\item \textbf{Odyssey Index: composite metric robust to volume.}
+A 0--100 index integrating prior events, observed in-hospital trajectory time, fraction of nonspecific prior diagnoses, and DRG weight. The index separates stronger trajectory signatures from sheer high volume, illustrated by the dissociation between E76.2 (high crude events; MPS Type II volume) and D80.5 (14 prior events, 707 DRG-observed in-hospital days in the illustrative patient).
+
+\item \textbf{National estimation of pre-diagnostic resource-use complexity.}
+We use \texttt{IR\_29301\_PESO} as a proxy for complexity/resource use and report cumulative pre-diagnostic intra-hospital burden per condition.
+
+\item \textbf{Reproducible agentic pipeline published.}
+Audit plan, prioritization workpacks, clinical-validation template, the \texttt{validacion-clinica-epof} skill (with human-in-the-loop), and reproduction scripts are released. The core scripts are:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+    \item \path{construir_workpacks.py}: builds prioritized code-review workpacks from national, hospital and mapping-risk signals.
+    \item \path{proponer_decisiones_iniciales.py}: assigns the first automatic audit decision per ICD-10 code.
+    \item \path{aplicar_catalogo_auditado.py}: applies validated decisions and builds the conservative analysis catalogue.
+    \item \path{generar_paquetes_revision_clinica.py}: creates per-code clinical review packages for validation.
+    \item \path{consolidar_validacion_clinica.py}: merges clinical-review outputs into the master decision table.
+    \item \path{regenerar_figura_principal_auditada.py}: regenerates the audited main figure and panel-level outputs.
+\end{itemize}
+This sits alongside ThinkRare (rule-based individual EMR search) and DeepRare (agentic LLM differential): our contribution is the \emph{population-level audited infrastructure} on which such individual copilots can be anchored.
+
+\item \textbf{Policy relevance for the implementation of Law 21{,}743 (Law ERPOH).}
+The audited operational catalogue, bridge-code analysis and Odyssey Index provide a reproducible technical substrate that can inform the implementation of Law 21{,}743 (Law ERPOH). For \textbf{Art. 5 -- the national rare-disease list}, the Orphanet--ICD-10 audit offers a transparent starting point for translating rare-disease entities into administrative coding rules, subject to prevalence assessment, expert deliberation and ministerial validation. For \textbf{Art. 6 -- National Registry of persons with rare diseases}, the audited catalogue may support registry design, epidemiological monitoring, case-finding support and quality-control analyses, without replacing physician-confirmed diagnosis, consent-based enrolment or the legal requirements of the registry. For \textbf{Art. 4 -- Technical Advisory Commission}, the agentic human-in-the-loop pipeline provides a methodological framework that could be reviewed, adapted and governed by the Commission. Complementarily, the work may support Law 20{,}850 (Ricarte Soto) coverage monitoring for high-cost RD, sentinel-hospital validation pilots (e.g., Hospital Exequiel Gonz\'alez Cort\'es), referral-network design and the quantitative operationalisation of Line 1 of the proposed National Plan for Rare Diseases.
+\end{enumerate}
+
+%====================================================================
+\section{Methods}\label{sec:methods}
+
+\subsection{Study design}
+Retrospective observational study over closed hospital discharges coded in Chile's Diagnosis-Related Groups system (DRG; Chilean GRD-IR, version IR-29301) released by DEIS-MINSAL for 2019--2024.
+
+\subsection{The DRG/GRD-IR system: scope, structure, and structural limits}\label{sec:grd}
+\textbf{What DRG captures.} DRGs classify \emph{closed} hospital stays into iso-resource categories using diagnoses, procedures, age, sex and outcome. Chile uses the International Refined GRD-IR IR-29301 version, locally calibrated; DEIS-MINSAL has released annual public files since 2019. Each record includes an anonymized patient identifier (allowing longitudinal linkage), demographics, reporting establishment and health service, admission/discharge dates, primary (\texttt{DIAGNOSTICO1}) and secondary ICD-10 diagnoses, primary/secondary procedures, the assigned DRG code and weight (\texttt{IR\_29301\_PESO}, a complexity proxy), discharge type, and length of stay.
+
+\textbf{What DRG does NOT capture.}
+\begin{itemize}
+    \item Outpatient specialty care of any kind (consultations, controls, telemedicine).
+    \item Primary care and ambulatory urgent-care services, including Family Health Centers (\emph{Centros de Salud Familiar}, CESFAM), Primary Emergency Care Services (\emph{Servicios de Atenci\'on Primaria de Urgencia}, SAPU), and High-Resolution Emergency Primary Care Services (\emph{Servicios de Alta Resolutividad}, SAR), as well as preventive programs and ambulatory diagnostic tests.
+    \item Emergencies that do not result in hospitalization.
+    \item Private outpatient care; private clinics not reporting to the public GRD-IR system.
+    \item Hospitalizations in private clinics with partial public reporting; patients insured through private health insurers (\emph{Instituciones de Salud Previsional}, ISAPREs) and treated entirely within private circuits are likely underrepresented.
+    \item Laboratory results, imaging reports, genetic panels, exome/genome sequencing.
+    \item Outpatient pharmacotherapy (including high-cost drugs covered by Law 20{,}850 when not associated with hospitalization).
+    \item Non-structured clinical data (epicrisis narrative, chief complaint, evolution).
+    \item Family history, pedigree, and genetic counseling.
+\end{itemize}
+
+\textbf{Structural implications.}
+DRG captures only the \emph{in-hospital} portion of the trajectory. The full odyssey typically begins in primary or specialty outpatient care years before the first hospitalization; therefore, all times and counts here are a \emph{conservative lower bound on the total odyssey}. A patient diagnosed elsewhere in the system, or treated entirely in a private circuit, may be invisible to this analysis. This is a structural, not temporal, limitation: it cannot be resolved by extending the observation window. Resolution requires linkage with primary care, ambulatory emergency, and private clinic records, which is currently not feasible from public data alone.
+
+\subsection{Auxiliary sources}
+Orphanet rare-disease catalogue and ICD-10 mappings (\url{https://www.orpha.net}); Colombian homologation used by Avila \& Mart\'inez (2022) as a comparator; DEIS-MINSAL hospital-code mapping; and the Chilean Orphanet--ICD-10 catalogue built by our team in July 2025 and audited in 2026.
+
+\subsection{Construction of the Chilean Orphanet--ICD-10 homologation}
+Text-and-code matching procedure between Orphanet entity names/codes and the Chilean official ICD-10 coding, with match types (exact, partial, observational). Final coverage: 2{,}247 diseases mapped (99.9\%). The frozen source catalogue and audited outputs are listed in the Data and code availability section.
+
+\subsection{Catalogue auditing (agentic + human-in-the-loop)}
+\begin{enumerate}
+    \item Freezing of the original catalogue and reference national/hospital counts.
+    \item Automatic flag generation:
+    \begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+        \item \texttt{STRUCTURAL\_MISMATCH}
+        \item \texttt{NO\_ORPHA\_ICD\_EVIDENCE}
+        \item \texttt{MULTIPLE\_ORPHA\_MAPPING}
+        \item \texttt{HIGH\_IMPACT\_NATIONAL}
+        \item \texttt{HIGH\_IMPACT\_H113130}
+    \end{itemize}
+    \item Prioritization of \textbf{642 codes} by impact and mapping risk.
+    \item Initial automatic decision matrix.
+    \item Per-code clinical-review package generation.
+    \item Clinical validation of \textbf{357 prioritized codes} by a specialized clinical agent with human-in-the-loop (skill \texttt{validacion-clinica-epof}), guided by Orphanet evidence and pre-agreed clinical rules.
+    \item Final catalogue decisions were treated as human-in-the-loop outputs: the agent generated structured evidence and recommendations, but final inclusion/exclusion decisions were reviewed and accepted by the clinical team before analysis.
+    \item Consolidation in \texttt{decisiones\_por\_codigo\_validado.csv} and release of the audited catalogue.
+\end{enumerate}
+
+Final states: KEEP (341), MAP\_TO\_SPECIFIC\_ORPHA (93), NARROW\_DEFINITION (118), REVIEW\_CLINICAL (44), EXCLUDE (46).
+
+Scenarios: \emph{original}; \emph{audited\_conservative} (KEEP + MAP\_TO\_SPECIFIC\_ORPHA, \textbf{434 codes / 701 rows}, primary scenario); \emph{sensitivity\_no\_exclude} (excludes only EXCLUDE; 596 codes / 2{,}135 rows, plausible upper bound).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{flux_AI_chatgpt.png}
+\caption{\textbf{Agentic + human-in-the-loop catalogue auditing pipeline.} Two parallel lanes are shown. The \emph{automated lane} (blue) freezes the original Orphanet--ICD-10 homologation (2{,}247 diseases / 642 unique ICD-10 codes), generates five auto-flags for structural and impact risk (\texttt{STRUCTURAL\_MISMATCH}, \texttt{NO\_ORPHA\_ICD\_EVIDENCE}, \texttt{MULTIPLE\_ORPHA\_MAPPING}, \texttt{HIGH\_IMPACT\_NATIONAL}, \texttt{HIGH\_IMPACT\_H113130}), prioritises the 642 codes by impact $\times$ risk and produces an initial five-state automatic decision matrix. A validation gateway hands off priority cases to the \emph{human-in-the-loop lane} (amber): a per-code clinical review package is generated (Orphanet evidence, $2 \times 2$ impact, reasoning prompts) and a specialised clinical agent plus a clinician jointly review 357 priority codes through the \texttt{validacion-clinica-epof} skill. Decisions are consolidated in \texttt{decisiones\_por\_codigo\_validado.csv}. The output node carries the final five-state \texttt{decision\_final} catalogue: \textbf{KEEP 341, MAP\_TO\_SPECIFIC\_ORPHA 93, NARROW\_DEFINITION 118, REVIEW\_CLINICAL 44, EXCLUDE 46}. The audited conservative catalogue used for the primary analysis is \textbf{434 codes / 701 rows}. The full pipeline (skill + scripts) is open-source and adaptable to Latin American ICD-10 administrative systems.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Operational definition of diagnostic odyssey}\label{sec:odyssey_definition}
+Let $D_p = \{(e_1, t_1, c_1), \dots, (e_n, t_n, c_n)\}$ be the ordered sequence of inpatient discharges for patient $p$, where $e_i$ is the discharge index, $t_i$ is the discharge date and $c_i$ is the primary ICD-10 code (\texttt{DIAGNOSTICO1}). Let $\mathcal{C}_{\text{audit}}$ denote the audited conservative RD operational catalogue (codes with decision $\in$ \{KEEP, MAP\_TO\_SPECIFIC\_ORPHA\}). A discharge $e_i$ of patient $p$ is labelled an \emph{observed in-hospital RD odyssey case} when:
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+    \item $c_i \in \mathcal{C}_{\text{audit}}$ (audited rare-disease coding rule); and
+    \item $i > 1$, i.e., at least one prior discharge $(e_j, t_j, c_j)$ with $t_j < t_i$ exists for the same patient, regardless of reporting hospital.
+\end{enumerate}
+For each odyssey case we compute: (a) prior event count $k_i = i - 1$; (b) DRG-observed in-hospital trajectory time to RD-coded diagnosis $\tau_i = t_i - t_1$; (c) bridge code $b_i = c_{i-1}$ (the code of the immediately previous discharge); (d) fraction of nonspecific prior diagnoses $u_i = \frac{1}{k_i}\sum_{j<i}\mathbf{1}\{c_j \in \mathcal{U}\}$, where $\mathcal{U}$ is a pre-agreed list of generic/unspecified ICD-10 codes (Z-codes for aftercare, R-symptom codes, ``unspecified'' chapter-end codes); (e) cumulative pre-RD DRG weight $w^{\text{pre}}_i = \sum_{j<i} \texttt{IR\_29301\_PESO}(e_j)$; and (f) DRG weight of the RD-coded event itself, $w^{\text{rd}}_i$.
+
+Applying this definition to the GRD-IR cohort 2019--2024 ($N=2{,}864{,}596$ analyzed events) yielded \textbf{16{,}300 odyssey cases in 11{,}566 unique patients} spanning \textbf{304 audited rare-disease entities}, with median DRG-observed in-hospital trajectory time to RD-coded diagnosis $\tilde{\tau}=129$ days, mean prior events $\bar{k}=5.8$, and average DRG weight per RD-coded event $\bar{w}^{\text{rd}}=1.38$. This estimate is a conservative lower bound on the full diagnostic odyssey because outpatient, primary-care, emergency-without-admission, and private outpatient trajectories are not captured.
+
+We also computed a stricter \emph{first-late-RD} variant for facility-level feasibility analysis: a patient is in the strict subset only if the first audited RD code in their entire trajectory satisfies $\tau \geq 30$ days; this excludes incidental rare-disease codings adjacent to the index admission.
+
+\subsection{Bridge codes (administrative trajectory associations)}\label{sec:bridge_methods}
+Cohort: audited odyssey cases (16{,}300 cases in 11{,}566 unique patients).
+
+\textbf{Primary analysis -- patient unit.} For each pair (bridge $c$, RD-coded diagnosis $r$), patient-level $2 \times 2$ table:
+\begin{center}
+\begin{tabular}{lcc}\toprule
+ & Bridge $c$ present & Bridge $c$ absent\\\midrule
+RD code $r$ present & $a$ & $b$ \\
+RD code $r$ absent  & $c$ & $d$ \\\bottomrule
+\end{tabular}
+\end{center}
+where presence is at the patient level over all audited odyssey events. Support is \texttt{pair\_patients} (unique patients with the direct $c \rightarrow r$ pair, i.e., $c$ immediately preceding the RD-coded discharge). The patient-level analysis was chosen as primary to reduce inflation from repeated admissions by the same individual. Event-level estimates were retained as sensitivity analyses to evaluate robustness at the discharge level.
+
+\textbf{Sensitivity analysis -- case/event unit.} The same procedure was replicated at the event unit (one odyssey case per RD-coded discharge) and tabulated separately; Figure~\ref{fig:main}D displays the patient-unit primary analysis.
+
+\textbf{Output stratification.} (i) Same-code pairs (bridge $=$ RD code, recurrence). (ii) No same-code pairs (administratively distinct trajectory signals requiring clinical review).
+
+\textbf{Interpretation of bridge-code associations.}
+Bridge codes are defined as the last observed inpatient primary diagnosis immediately preceding an RD-coded discharge. They should not be interpreted as the first symptom, the first clinical manifestation, or a causal antecedent of the rare disease. Because administrative diagnosis codes combine clinical information, coding conventions, and care-process events, bridge-code associations were interpreted as statistically enriched administrative trajectory signals. We therefore considered three non-mutually exclusive interpretive classes: (i) clinically plausible precursor or manifestation, where the bridge may reflect an earlier presentation of the underlying condition; (ii) diagnostic refinement, where a broad or unspecified code precedes a more specific RD code; and (iii) care-process bridge, where the preceding code reflects treatment, follow-up, or hospitalization workflow rather than disease biology. This classification is intended to guide clinical review and prospective validation.
+
+\textbf{Statistical note.}
+For each bridge-code pair, we constructed patient-level $2 \times 2$ tables and estimated enrichment using odds ratios, Fisher exact tests, and Benjamini--Hochberg false-discovery correction. Fisher exact testing was chosen because rare-disease data are sparse and unbalanced. The Benjamini--Hochberg procedure was used to reduce false discoveries across multiple tested bridge--RD pairs. We required support from at least 10 unique patients to reduce instability from very small counts, and applied Haldane--Anscombe correction when zero cells were present. Odds ratios are reported as measures of statistical enrichment, not as estimates of clinical effect size.
+
+\subsection{Odyssey Index}\label{sec:odyssey_index}
+We propose a composite, volume-robust index that aggregates per-entity odyssey signals into a single score in $[0, 100]$. The index is defined per RD entity $r$ for which at least three audited odyssey cases exist ($n_r \geq 3$).
+
+Let $\mathcal{O}_r = \{i : c_i = r,\ i \text{ is an odyssey case}\}$ denote the set of audited odyssey cases coded as entity $r$, and define four per-entity summary statistics:
+\begin{align*}
+\bar{k}_r &= \frac{1}{n_r}\sum_{i \in \mathcal{O}_r} k_i \quad \text{(mean prior events)}, \\
+\bar{\tau}_r &= \frac{1}{n_r}\sum_{i \in \mathcal{O}_r} \tau_i \quad \text{(mean DRG-observed in-hospital days to RD-coded diagnosis)}, \\
+\bar{u}_r &= \frac{1}{n_r}\sum_{i \in \mathcal{O}_r} u_i \quad \text{(mean fraction of nonspecific prior diagnoses)}, \\
+\bar{w}_r^{\text{rd}} &= \frac{1}{n_r}\sum_{i \in \mathcal{O}_r} w^{\text{rd}}_i \quad \text{(mean RD-coded event DRG weight)}.
+\end{align*}
+
+Each statistic is normalized to $[0,1]$ via percentile rank across the set of audited entities $\mathcal{R}$:
+\[
+\tilde{x}_r = \frac{\#\{r' \in \mathcal{R} : x_{r'} \leq x_r\}}{|\mathcal{R}|}, \qquad x \in \{\bar{k}, \bar{\tau}, \bar{u}, \bar{w}^{\text{rd}}\}.
+\]
+Percentile-rank normalization is preferred over min--max because it is robust to extreme-volume outliers (e.g., MPS Type II / E76.2) that would otherwise compress the rest of the distribution.
+
+The Odyssey Index is then the weighted aggregation:
+\begin{equation}
+\mathrm{OI}(r) \;=\; 100 \times \Big( \alpha\, \tilde{\bar{k}}_r \;+\; \beta\, \tilde{\bar{\tau}}_r \;+\; \gamma\, \tilde{\bar{u}}_r \;+\; \delta\, \tilde{\bar{w}}_r^{\text{rd}} \Big),
+\label{eq:odyssey_index}
+\end{equation}
+with weights $\alpha + \beta + \gamma + \delta = 1$. In the primary specification we use \emph{equal weights} $\alpha=\beta=\gamma=\delta = 0.25$; sensitivity analyses re-compute $\mathrm{OI}$ with (i) clinically-weighted scheme $(\alpha,\beta,\gamma,\delta) = (0.30, 0.30, 0.25, 0.15)$ that emphasises prior events and time, and (ii) resource-use-weighted scheme $(0.20, 0.20, 0.20, 0.40)$. The ranking of the top-20 entities is robust to weight choice (Spearman $\rho > 0.9$ across schemes; supplement).
+
+\textbf{Properties.} (1) $\mathrm{OI}(r) \in [0,100]$ by construction. (2) The percentile-rank step makes the index \emph{invariant to monotonic transformations} of any single component, which is desirable because DRG weight and counts are on different scales. (3) High volume alone does not push an entity to the top: an entity that has many cases but each case has few prior events will have low $\tilde{\bar{k}}_r$. The illustrative dissociation is between E76.2 (MPS Type II, $n=611$, $\bar{k}=41.1$) and D80.5 (hyper-IgM type 5, $n=25$, $\bar{k}=10.9$): both have non-trivial $\bar{\tau}$, but the relative ordering depends on DRG-observed trajectory time and nonspecific-diagnosis fraction profiles, not raw volume.
+
+\textbf{Robustness.} For each entity we report a 95\% bootstrap CI for $\mathrm{OI}(r)$ over 1{,}000 case-level resamples. Entities are also re-ranked excluding the highest-volume condition to confirm the top-20 ordering does not depend on a single outlier.
+
+\subsection{Resource-use complexity estimation}
+Pre-RD cumulative DRG weight per patient and per condition is reported as a proxy for resource-use complexity; monetary conversion is avoided given the proxy nature of \texttt{IR\_29301\_PESO}.
+
+\subsection{Sensitivity analyses}
+(i) Audited conservative vs.\ sensitivity\_no\_exclude. (ii) Inclusion of secondary diagnoses. (iii) Pediatric subset. (iv) Facility-level analysis (Hospital Exequiel Gonz\'alez Cort\'es, code 113130).
+
+\subsection{Reproducibility}
+All scripts, catalogues, and templates are available in \texttt{auditoria\_catalogo\_epof/}. Main figures are regenerated with \texttt{regenerar\_figura\_principal\_auditada.py}.
+
+\subsection{Ethics}
+Public, de-identified administrative data; no access to individual identity or narrative clinical history. The illustrative case in Panel A is \textbf{a real, anonymized case} from the dataset (not synthetic). The illustrative trajectory is displayed only at the ICD-10-code and relative-time level, without calendar dates, institution sequence, sex, age, municipality, or other quasi-identifiers.
+
+%====================================================================
+\section{Results}\label{sec:results}
+
+\subsection{Cohort and final catalogue}
+$\sim 2{,}864{,}596$ analyzed events (2019--2024); homologation with 2{,}247 diseases; audited catalogue of 434 codes. Pre/post audit impact: Table~\ref{tab:impact}.
+
+\begin{table}[H]
+\centering
+\caption{National impact of audit (audited\_conservative scenario vs.\ original).}\label{tab:impact}
+\small
+\begin{tabular}{lrrr}\toprule
+Metric & Original & Audited (conservative) & Reduction\\\midrule
+Total events analyzed & 2{,}864{,}596 & 2{,}864{,}596 & --\\
+Main RD-coded events     & 76{,}215 & 42{,}445 & 44.3\%\\
+Unique patients with RD-coded discharges  & 64{,}344 & 34{,}632 & 46.2\%\\
+Odyssey cases         & 25{,}962 & 16{,}300 & 37.2\%\\
+Odyssey patients      & 19{,}151 & 11{,}566 & 39.6\%\\
+Unique RD codes     & 467 & 304 & --\\
+Catalogue codes / rows & 642 / 2{,}247 & 434 / 701 & --\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{National magnitude of the diagnostic odyssey}
+Audited conservative: 42{,}445 main RD-coded events in 34{,}632 patients; \textbf{16{,}300 observed in-hospital odysseys in 11{,}566 unique patients} spanning 304 rare entities. Median DRG-observed in-hospital trajectory time to RD-coded diagnosis was 129 days; mean prior events per odyssey was 5.8. This estimate is a conservative lower bound on the full diagnostic odyssey because outpatient, primary-care, emergency-without-admission, and private outpatient trajectories are not captured.
+
+\subsection{Top-20 by Odyssey Index}\label{sec:results_oi}
+Figure~\ref{fig:main}, Panel C, ranks the top-20 audited entities by $\mathrm{OI}(r)$ (Eq.~\ref{eq:odyssey_index}, equal weights). Each row shows two horizontal bars: the solid bar is $\mathrm{OI}$, the semi-transparent ``phantom'' bar behind it is the raw mean prior-event count $\bar{k}_r$ rescaled to the same axis. The dissociation between the two bars per row is the methodological argument of the index. Entities such as E76.2 (Mucopolysaccharidosis Type II, MPS II), with $n=611$ cases and $\bar{k}=41.1$ prior events, score lower on $\mathrm{OI}$ than expected from volume alone because their $\bar{\tau}$ and $\bar{u}$ profiles are less extreme; conversely, entities such as D80.5 (hyper-IgM syndrome type 5), with only $n=25$ cases but $\bar{\tau}=375.4$ days and a structured trajectory, surface to the top of the audited ranking. Q43.8, M34.1, E72.4, E78.0, Q45.8 occupy the top-five $\mathrm{OI}$ positions; the table summarising all 20 with $\bar{k}$, $\bar{\tau}$, $\bar{u}$, $\bar{w}^{\text{rd}}$ and 95\% bootstrap CI is provided in the supplement.
+
+\subsection{Audited bridge codes}
+Of 16{,}300 audited odyssey cases (11{,}566 unique patients): \textbf{143 associations with support $\geq 10$ patients}, \textbf{141 with $q<0.05$} (Fisher exact + Benjamini--Hochberg, patient unit); of these, \textbf{60 are same-code} and \textbf{81 are no same-code} administrative trajectory signals. Top no same-code associations are summarized in Table~\ref{tab:bridges} and visualized in Figure~\ref{fig:main}, Panel D.
+
+\begin{table}[H]
+\centering
+\caption{Top-20 no same-code bridge-code signals ranked by patient-level odds ratio. Audited cohort (16{,}300 cases, 11{,}566 unique patients). All listed pairs satisfy $q<0.05$ with support $\geq 10$ unique patients. CI95 are Haldane--Anscombe-corrected. Odds ratios are enrichment indicators rather than proportional estimates of clinical risk.}\label{tab:bridges}
+\scriptsize
+\begin{tabular}{llrrlrp{4.2cm}}\toprule
+RD code & Bridge & $n$ & OR & CI$_{95}$ & $q$ & Representative entity (Orphanet)\\\midrule
+E84.9 & E84.0 & 39 & 1{,}586 & 705--3{,}571 & 1.0e-84 & Cystic fibrosis\\
+Q28.2 & I67.1 & 14 & 979 & 58--16{,}441 & 5.5e-22 & Cerebral arteriovenous malformation\\
+I73.8 & I99 & 16 & 943 & 57--15{,}750 & 6.5e-24 & Primary erythromelalgia\\
+T86.0 & C91.0 & 24 & 637 & 286--1{,}422 & 8.8e-48 & H syndrome\\
+E84.9 & E84.8 & 15 & 544 & 199--1{,}487 & 7.5e-30 & Cystic fibrosis\\
+D57.0 & D57.1 & 16 & 473 & 178--1{,}256 & 8.7e-34 & Sickle-cell anemia\\
+Q28.2 & I60.8 & 17 & 397 & 75--2{,}113 & 2.5e-25 & Cerebral arteriovenous malformation\\
+Q28.2 & Q28.3 & 13 & 326 & 60--1{,}758 & 7.6e-21 & Cerebral arteriovenous malformation\\
+G04.8 & G04.9 & 11 & 325 & 97--1{,}092 & 8.4e-20 & Rasmussen encephalitis\\
+I27.0 & I27.2 & 12 & 322 & 121--856 & 1.4e-22 & Idiopathic pulmonary arterial hypertension\\
+J84.1 & J67.9 & 16 & 294 & 18--4{,}893 & 4.4e-17 & Idiopathic pulmonary fibrosis\\
+M33.0 & M33.1 & 13 & 281 & 124--639 & 5.1e-26 & Juvenile dermatomyositis\\
+D57.1 & D57.0 & 16 & 279 & 136--572 & 1.6e-31 & Sickle-cell anemia (with crisis)\\
+D46.7 & D46.9 & 15 & 276 & 121--627 & 2.3e-27 & Deafness--lymphedema--leukemia syndrome\\
+K86.1 & K85.9 & 29 & 274 & 137--546 & 1.2e-48 & Hereditary chronic pancreatitis\\
+K86.1 & K85.8 & 15 & 242 & 95--617 & 1.5e-25 & Hereditary chronic pancreatitis\\
+N04.8 & N04.9 & 51 & 180 & 101--322 & 2.7e-74 & Pierson syndrome / specific nephrotic syndrome\\
+D50.8 & D50.9 & 14 & 165 & 57--479 & 5.9e-21 & IRIDA syndrome\\
+C40.2 & Z51.1 & 52 & 161 & 103--252 & 2.2e-79 & Adamantinoma\\
+I73.8 & I70.20 & 10 & 130 & 33--512 & 8.7e-15 & Primary erythromelalgia\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Because rare-disease bridge-code pairs are sparse, very large odds ratios should be read as enrichment indicators rather than as proportional estimates of clinical risk. We therefore interpret the table jointly using effect size, q-value, support, and clinical-administrative plausibility.
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Interpretive classes of selected bridge-code signals.} Bridge-code associations may represent clinically plausible precursors, diagnostic refinement, or care-process sequencing. This classification is descriptive and intended to guide prospective clinical validation.}\label{tab:bridge_classes}
+\scriptsize
+\begin{tabular}{p{2.6cm}p{2.1cm}p{3.2cm}p{2.3cm}p{2.9cm}}\toprule
+Bridge pattern & Example & Likely interpretation & Strength of clinical claim & Suggested next validation step\\\midrule
+Acute organ event $\rightarrow$ chronic/inherited condition & K85.x $\rightarrow$ K86.1 & Clinically plausible precursor or manifestation & Moderate; candidate for validation & Chart review / recurrent pancreatitis pathway\\
+Unspecified syndrome $\rightarrow$ specific RD code & N04.9 $\rightarrow$ N04.8 & Diagnostic refinement / coding resolution & Low to moderate & Nephrology review / biopsy-genetic-test pathway\\
+Treatment encounter $\rightarrow$ RD-coded malignancy & Z51.1 $\rightarrow$ C40.2 & Care-process bridge / sequencing artifact & Low unless clinically reviewed & Coding-sequence audit\\
+Related disease-family code $\rightarrow$ broader/specific RD code & E84.0/E84.8 $\rightarrow$ E84.9 & Coding-family transition & Low to moderate & Coding-family audit\\
+Generic immune disorder / aftercare $\rightarrow$ specific immunodeficiency & D89.8/Z51.8/\newline Z29.1 $\rightarrow$ D80.5 & Plausible clinical trajectory, case-based & Moderate; requires validation & Immunology chart review\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Pre-diagnostic resource-use complexity}
+Cumulative pre-RD DRG weight per condition is reported in the supplement (per ICD-10 chapter and per top-20 entity). Mean DRG weight of the RD-coded discharge ranges from $\approx 0.5$ to $\approx 2.1$ across the top-20 entities.
+
+\subsection{Illustrative case: the anatomy of an immune-deficiency odyssey}\label{sec:illustrative}
+Figure~\ref{fig:main}, Panel A, displays the in-hospital trajectory of a single, real, de-identified patient with a final RD coding of \textbf{D80.5} (\emph{Immunodeficiency with increased immunoglobulin M}, ``IgM immunodeficiency''; Orphanet entity: Hyper-IgM syndrome type 5). Each marker on the time-line is one coded inpatient encounter; the $x$-axis is days since the first DRG event of this patient, and the orange marker around day~520 is the \emph{turning point} where the trajectory first carries the audited rare-disease code D80.5. Reading the codes in order, three phases emerge:
+
+\textbf{Early phase (days 0--350) -- repeated aftercare and prophylaxis.} The early markers are dominated by \texttt{Z51.8} (\emph{Other specified medical care}), a generic aftercare/follow-up code consistent with repeated, nonspecific monitoring of an unresolved problem. Around day~200 a \texttt{Z29.1} appears (\emph{Encounter for prophylactic immunotherapy}), which clinically points to immunoglobulin or antibody-based prophylaxis -- a prophylaxis pattern usually triggered by recurrent or severe infections. At this stage the trajectory is, in coding terms, an undifferentiated burden of contacts: high-frequency aftercare and a hint that clinicians already suspect immune compromise without yet committing to a specific entity.
+
+\textbf{Intermediate phase (days $\sim$450) -- recognition of immune dysfunction without a syndromic label.} Around day~450 the patient is coded as \texttt{D89.8} (\emph{Other specified disorders involving the immune mechanism, not elsewhere classified}) interleaved with continuing \texttt{Z51.8} encounters. This is the diagnostic pivot: clinicians have escalated from generic aftercare to an explicit ``immune disorder'', but the entity is not yet specific. In our framework this corresponds to a high $u_i$ (nonspecific fraction) regime that is about to drop sharply.
+
+\textbf{Turning point (day $\sim$520) -- first specific rare-disease coding.} The orange marker is \texttt{D80.5}, the audited rare-disease entry-point. Immediately after, the trajectory continues with D80.5 paired with \texttt{D82.4} (\emph{Immunodeficiency associated with hereditary defective response to Epstein--Barr virus}), suggesting either a syndromic refinement or recognition of an additional immune defect. From this point forward, encounters are framed as management of a specific primary immunodeficiency rather than non-specific recurrent infection.
+
+\textbf{Why this case is informative.} Aggregated across the audited cohort, this trajectory illustrates exactly the pattern the Odyssey Index is built to detect: many low-information encounters and a transitional ``other immune disorder'' phase precede the audited diagnosis by months to years. The patient depicted has \textbf{14 prior in-hospital events and 707 DRG-observed in-hospital days} from the first DRG record to the audited D80.5 coding, well above the audited national medians ($\bar{k}=5.8$ and $\tilde{\tau}=129$ days). At the same time, this individual trajectory is consistent with the broader phenotype of primary antibody deficiency: the gap between symptom onset and definitive labelling is filled by aftercare and prophylactic codes that are visible in administrative data but, by themselves, do not flag the underlying entity. Critically, the \emph{outpatient} portion of this odyssey is invisible to DRG; the reported 707 days are therefore a lower bound on the real diagnostic delay (cf. \S\ref{sec:grd}).
+
+\subsection{Facility-level feasibility analysis: Hospital Dr.\ Exequiel Gonz\'alez Cort\'es}\label{sec:sentinel}
+To illustrate the operational translation of the national pipeline, we applied the audited RD catalogue and odyssey definitions to Hospital Dr.\ Exequiel Gonz\'alez Cort\'es, a tertiary pediatric reference center and candidate sentinel site for prospective validation. This analysis was not intended to assess national representativeness, but to demonstrate how the framework can support facility-level monitoring, case prioritization, and future clinical review of candidate diagnostic trajectories. Under the audited conservative catalogue, the hospital contributed \textbf{524 main RD-coded events in 395 patients} and \textbf{231 observed in-hospital odyssey cases}. A stricter first-late-RD subset identified \textbf{101 episodes in 97 patients}, with a median observed in-hospital time to first late RD coding of \textbf{216 days}. Supplementary Figure~\ref{fig:s3} illustrates how the audited catalogue, odyssey rate, leading RD diagnoses, and strict late-first-RD subset can be operationalized at facility level.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figura_principal.pdf}
+\caption{\textbf{The anatomy of an in-hospital diagnostic odyssey in Chilean administrative data (audited DRG/GRD-IR 2019--2024).}
+\textbf{(A) Method made visible -- one real, de-identified patient.} Each marker is an inpatient encounter on the days-since-first-DRG-event axis; ICD-10 codes annotate each marker. The trajectory begins with a Z51.8/Z29.1 phase of generic aftercare and prophylactic immunotherapy, transitions through a D89.8 phase (other specified immune disorder) and reaches the audited rare-disease code D80.5 (hyper-IgM type~5) at day~$\sim$520, immediately followed by D80.5/D82.4 management. Patient: 14 prior in-hospital events, 707 DRG-observed in-hospital days to the first audited D80.5 coding.
+\textbf{(B) Cohort funnel.} $\approx$2.86\,M GRD-IR analyzed events $\rightarrow$ 42{,}445 main RD-coded events $\rightarrow$ 16{,}300 observed in-hospital odysseys $\rightarrow$ 11{,}566 unique patients $\rightarrow$ 304 audited rare-disease entities (catalogue: \texttt{KEEP + MAP\_TO\_SPECIFIC\_ORPHA}, 434 codes / 701 rows).
+\textbf{(C) Top-20 by Odyssey Index.} Solid bar: $\mathrm{OI}(r)$ (Eq.~\ref{eq:odyssey_index}, equal weights). Phantom bar (lighter, behind): mean prior-event count $\bar{k}_r$ rescaled to the same axis. Dissociation between the two bars demonstrates the volume correction: high-volume entities (e.g., E76.2, MPS Type II) reorder downward, while genuine odyssey signatures (e.g., D80.5, hyper-IgM type~5) surface to the top.
+\textbf{(D) Bridge-code volcano plot.} Each point is one bridge$\rightarrow$RD-code pair with support $\geq 10$ patients in the patient-unit primary analysis. The horizontal axis shows $\log_2$(OR), the vertical axis shows $-\log_{10}$(Benjamini--Hochberg q-value), and point area is scaled by the number of patients supporting the pair. Blue circles are same-code recurrence patterns; orange diamonds are no-same-code administrative trajectory signals. Position in the upper-right region indicates statistical enrichment and reliability under the specified model; it does not by itself establish clinical causality, diagnostic utility, or actionability. Orange no-same-code pairs were interpreted as candidate administrative trajectory signals requiring clinical review. Full estimates are reported in Table~\ref{tab:bridges}.}
+\label{fig:main}
+\end{figure}
+
+%====================================================================
+\section{Discussion}\label{sec:discussion}
+
+\textbf{Central finding.} The RD diagnostic odyssey in Chile is detectable even through the restricted inpatient DRG window. Using an audited Orphanet--ICD-10 catalogue, we identified a substantial cohort of patients with prior inpatient encounters before an RD-coded discharge, quantified DRG-observed in-hospital trajectory time, and detected statistically enriched bridge-code patterns. Because DRG data exclude primary care, outpatient specialty care, emergency encounters without admission, private outpatient trajectories, laboratory results, imaging, and genetic testing, these estimates represent a conservative lower bound on the full diagnostic odyssey. The main contribution of this work is therefore not the clinical validation of individual bridge-code pairs, but the development of a reproducible national infrastructure for RD trajectory surveillance and prioritization.
+
+\textbf{Comparison with Avila 2022.} Explicit complementarity: they quantified \emph{mortality} (final outcome, DEIS 2002--2017); we describe \emph{morbidity and in-hospital trajectory} (process, DRG/GRD-IR 2019--2024).
+
+\textbf{Methodological validity.} Auditing reduces RD-coded events by $\sim$44\% relative to the raw catalogue, evidencing that prior analyses based on un-audited homologations may inflate rates. Comparison with the sensitivity\_no\_exclude scenario provides a plausible range around the conservative primary estimates.
+
+\textbf{Positioning vs.\ agentic diagnostic systems.} ThinkRare~\cite{ediae2025} and DeepRare~\cite{zhao2026} operate at the \emph{individual} level (find the patient, suggest the diagnosis). Our pipeline operates at the \emph{population/regulatory} level: it defines and audits the entities prior to any analysis and characterizes the trajectory at the system scale. The two layers are complementary.
+
+\textbf{Clinical and regulatory implications.} Clinically plausible bridge-code signals, such as acute pancreatitis preceding hereditary chronic pancreatitis or unspecified nephrotic syndrome preceding specific nephrotic-syndrome mappings, may be prioritized for prospective review in sentinel hospitals. These signals are not ready-to-use alert rules; rather, they provide a reproducible evidence base for designing and evaluating future referral, coding-quality, or clinical-decision-support workflows. In regulatory terms, these findings should be interpreted as policy-relevant evidence rather than as a formal implementation instrument. They can inform the construction and revision of the national rare-disease list under Law 21{,}743 (Art. 5), support the analytic and quality-control layer of the National Registry (Art. 6, with the technical norm already in force), and provide a reproducible evidence-generation framework for the Technical Advisory Commission (Art. 4). They may also complement Law 20{,}850 (Ricarte Soto) coverage monitoring and Line 1 of the proposed National Plan.
+
+\textbf{Latin American generalizability.} The pipeline is applicable to any system with administrative ICD-10 (Colombia, Argentina, Mexico, Peru); the agentic skill is reusable. Regional adoption would contribute to the \emph{Rare 2030} foresight study and to the International Rare Diseases Research Consortium (IRDiRC) goal of diagnosis $\leq 1$ year.
+
+\textbf{Future directions.} Future work should integrate pharmacovigilance and genetic testing data; prospectively validate candidate bridge-code signals in sentinel hospitals; integrate DEIS-MINSAL mortality to connect trajectory and outcome; link DRG/GRD-IR with primary care, ambulatory emergency, and private-sector records to overcome the current inpatient-only window and reconstruct the full odyssey; and adapt the audited catalogue to future ICD-11 implementation. The transition to ICD-11 is particularly relevant for rare diseases because its improved semantic structure and close relationship with rare-disease terminologies such as Orphanet may reduce ambiguity inherent to ICD-10-based ascertainment~\cite{whoicd11rd,rath2015}. Agentic diagnostic copilots such as DeepRare and ThinkRare could then be anchored on better-governed, interoperable RD catalogues.
+
+%====================================================================
+\section{Limitations}\label{sec:limitations}
+
+\subsection{Structural limitations of DRG data (most important)}
+\begin{itemize}
+    \item \textbf{Closed inpatient stays only.} The GRD-IR does not capture outpatient specialty care, primary care, emergency without admission, or private outpatient care. The diagnostic odyssey occurring before the first hospitalization is invisible. By construction, all reported times and counts are a \emph{conservative lower bound on the total diagnostic odyssey}.
+    \item \textbf{Partial private coverage.} Patients treated exclusively in private circuits not reporting to the public GRD-IR system are underrepresented. This biases the cohort toward public coverage through the National Health Fund (\emph{Fondo Nacional de Salud}, FONASA), where trajectories may differ from those in private circuits.
+    \item \textbf{No auxiliary clinical information.} DRG data contain no laboratory results, imaging, genetic panels, sequencing, narrative epicrisis, chief complaint, or evolution.
+    \item \textbf{No outpatient treatment.} Chronic pharmacotherapy, gene therapy, and biologics covered by Law 20{,}850 not leading to hospitalization are not captured; reported pre-diagnostic resource-use complexity is strictly intra-hospital.
+\end{itemize}
+
+\subsection{RD operational catalogue}
+\begin{itemize}
+    \item ICD-10-based operational definitions underestimate very rare entities coded with broad codes; 118 \texttt{NARROW\_DEFINITION} codes still lack implemented narrow rules and remain outside the primary analysis.
+    \item 44 \texttt{REVIEW\_CLINICAL} codes also remain outside the primary analysis until further human review.
+    \item Primary analysis uses \texttt{DIAGNOSTICO1}; secondary diagnoses change counts and trajectories (analyzed partially as sensitivity).
+    \item Auditing improves specificity but may reduce sensitivity for rare phenotypes coded with broad ICD-10 codes.
+\end{itemize}
+
+\subsection{Temporal and resource-use complexity}
+\begin{itemize}
+    \item The 2019--2024 window includes the COVID-19 period (2020--2022) with displacement of elective hospitalizations and plausible underreporting.
+    \item \texttt{IR\_29301\_PESO} is a complexity / resource-use proxy, not a monetary amount.
+\end{itemize}
+
+\subsection{Bridge-code interpretation}
+\begin{itemize}
+    \item Bridge-code associations are based on the immediately preceding inpatient primary diagnosis and therefore capture the last observed administrative step before an RD-coded discharge, not the full pre-diagnostic clinical history. Some associations may reflect clinically plausible precursor manifestations, whereas others may reflect diagnostic refinement, same-family ICD-10 transitions, treatment encounters, or hospital coding practices. The bridge-code analysis should therefore be interpreted as a hypothesis-generating prioritization layer requiring clinical review and prospective validation before use in alert systems, referral rules, or policy instruments.
+\end{itemize}
+
+\subsection{Statistical interpretation}
+\begin{itemize}
+    \item Rare-disease administrative data produce sparse contingency tables, and odds ratios can become very large when bridge--RD pairs are uncommon outside a narrow diagnostic family. We therefore interpret odds ratios as enrichment measures and report them together with q-values and patient support, rather than as direct estimates of clinical risk or causal magnitude.
+\end{itemize}
+
+\subsection{Linkage}
+\begin{itemize}
+    \item The anonymized patient ID supports longitudinal linkage within public GRD-IR, but not across GRD-IR and other registries, including DEIS-MINSAL mortality records, monthly statistical summaries (\emph{Res\'umenes Estad\'isticos Mensuales}, REM), public insurance and claims datasets from FONASA, or private-insurance records from ISAPREs. Such integration requires agreements not feasible for this version.
+\end{itemize}
+
+%====================================================================
+\section{Conclusion}\label{sec:conclusion}
+
+To our knowledge, we report the first nationwide audited and reproducible characterization of in-hospital RD diagnostic odysseys in Latin America, based on a clinically reviewed Orphanet--ICD-10--DRG operational catalogue. The Odyssey Index and bridge-code analysis provide a quantitative substrate for trajectory surveillance, hypothesis generation, and facility-level prioritization under Chile's Law 21{,}743. Bridge-code associations should be interpreted as statistically enriched administrative signals requiring prospective clinical validation before use in alert systems, referral rules, or formal policy instruments. The same framework may support national registry design, quality-control analyses, Ricarte Soto coverage monitoring, and sentinel-hospital validation studies.
+
+%====================================================================
+\section*{Data and code availability}
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
+    \item Audited catalogue and per-code decisions: \path{auditoria_catalogo_epof/outputs/}.
+    \item Clinical-validation template: \path{auditoria_catalogo_epof/evidencia/revision_clinica/}.
+    \item Agentic skill: \path{auditoria_catalogo_epof/skills/validacion-clinica-epof/}.
+    \item Audit plan and reproduction scripts: \path{auditoria_catalogo_epof/}.
+    \item Main figure, volcano panel and companion CSVs: repository root figure outputs.
+    \item Bridge-code association tables: output folder \path{bridge_code_associations/}.
+    \item DRG/GRD-IR discharges: DEIS-MINSAL public portal.
+\end{itemize}
+Repository folder names retain the original Spanish EPoF acronym used during pipeline development.
+
+\section*{Author contributions (CRediT, initial)}
+\textbf{GGV} -- conceptualization, methodology, software, formal analysis, data curation, original draft, visualization. \textbf{GR} -- conceptualization, clinical supervision, clinical validation of audited catalogue, critical review. \textbf{LB} -- methodology (data science, trajectory mining), methodological supervision, critical review. \textbf{MIMW} -- clinical/epidemiological validation, RD/EPoF policy contextualization, critical review. \textbf{CC-L} -- epidemiology and health policy, Chilean-system contextualization (continuity with Encina et al.\ 2019), critical review. \textbf{ID} -- DRG/GRD-IR data management, extraction of relevant analytical information, data validation, critical review.
+
+\section*{Funding}
+\emph{To be completed by co-authors before formal submission. Co-authors please add specific grant numbers, institutional support, and any relevant project funding here.}
+
+\section*{Competing interests}
+The authors declare no competing interests. The use of AI-agentic tooling (Claude Agent SDK / Cowork) for catalogue auditing with clinical human-in-the-loop is disclosed.
+
+\section*{Ethics statement}
+Public, de-identified administrative data. Exemption / equivalent approval by the Scientific Ethics Committee of the Faculty of Medicine UDD -- Cl\'inica Alemana to be confirmed before formal submission. The illustrative trajectory is displayed only at the ICD-10-code and relative-time level, without calendar dates, institution sequence, sex, age, municipality, or other quasi-identifiers.
+
+\section*{Acknowledgements}
+We thank DEIS-MINSAL for opening DRG/GRD-IR data; the Centro de Gen\'etica y Gen\'omica at UDD--Cl\'inica Alemana; and the clinical reviewers of the agentic auditing pipeline.
+
+%====================================================================
+\section*{Supplementary Materials}
+\addcontentsline{toc}{section}{Supplementary Materials}
+
+\renewcommand{\thefigure}{S\arabic{figure}}
+\setcounter{figure}{0}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{hospital_scatter.pdf}
+\caption{\textbf{Figure S1. Facility-level position relative to all reporting facilities.} Each marker is one hospital; the horizontal axis shows audited RD-coded primary-diagnosis events, and the vertical axis shows audited diagnostic-odyssey cases. The orange marker is Hospital Dr.\ Exequiel Gonz\'alez Cort\'es (code 113130). \emph{Marker area} is scaled by total discharges. The figure shows that the facility does not have the largest absolute volume but its odyssey-to-RD-coded-event ratio of $0.44$ ($231 / 524$) lies within the \emph{upper range} of the national pattern at intermediate volume (national median $0.37$, IQR $0.31$--$0.42$).}
+\label{fig:s1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{hospital_volcano.pdf}
+\caption{\textbf{Figure S2. Facility-level bridge-code association volcano plot.} Patient-level Fisher exact tests with Benjamini--Hochberg correction were recomputed after restricting the audited RD odyssey cohort to Hospital Dr.\ Exequiel Gonz\'alez Cort\'es (code 113130). Each point is an observed bridge$\rightarrow$RD-code pair; the horizontal axis shows $\log_2$(odds ratio), the vertical axis shows $-\log_{10}$(BH q-value), and point area is proportional to the number of local patients supporting the direct pair. Blue circles are same-code recurrence patterns and orange diamonds are no-same-code bridge candidates. Singleton-supported pairs are retained as exploratory local background, while labels emphasise recurrent pairs. The local signal is dominated by expected same-code recurrence, with a small number of clinically interpretable no-same-code pairs such as E84.0$\rightarrow$E84.9, N18.5$\rightarrow$I15.1, and D57.1$\rightarrow$D57.0; interpretation is exploratory because local support is necessarily lower than in the national primary analysis.}
+\label{fig:s2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{hospital_dashboard.pdf}
+\caption{\textbf{Figure S3. Facility-level feasibility analysis -- Hospital Dr.\ Exequiel Gonz\'alez Cort\'es (audited DRG/GRD-IR 2019--2024).}
+\textbf{(A) Diagnostic-odyssey rate across hospitals -- top 10 by audited odyssey cases per 1{,}000 discharges.} The facility (orange) ranks 5/68 nationally by relative odyssey burden, comparable to other tertiary pediatric facilities in Santiago.
+\textbf{(B) Annual activity at the target hospital, 2017--2023.} Left axis (bars): main RD-coded events and broader odyssey-amplitude counts. Right axis (line): total discharges. The 2020 dip is consistent with COVID-driven displacement of elective hospitalisations, with audited RD-coded events partially recovering by 2023.
+\textbf{(C) Leading audited RD diagnoses at the hospital.} For each top entity we show total audited RD-coded events (teal) and the strict first-late-RD subset (orange). The pattern is pediatric-specific and distinct from the national top-20.
+\textbf{(D) Time to first late RD coding at the hospital.} Histogram of the strict first-late-RD subset binned in clinical intervals ($\leq 30$, 31--90, 91--180, 181--365, 1--2 years, $>2$ years). The mode lies at 181--365 days; 26 of 101 episodes (25.7\%) exceed one year.}
+\label{fig:s3}
+\end{figure}
+
+\renewcommand{\thefigure}{\arabic{figure}}
+
+%====================================================================
+\begin{thebibliography}{99}\small
+
+\bibitem{avila2022} Avila JA, Mart\'inez JC. Caracterizaci\'on y factores asociados a la mortalidad debida a enfermedades hu\'erfanas en Chile, 2002--2017. \emph{Biom\'edica}. 2022;42:508--21. doi:10.7705/biomedica.6281.
+
+\bibitem{encina2019} Encina G, Castillo-Laborde C, Lecaros JA, Dubois-Camacho K, Calder\'on JF, Aguilera X, Klein AD, Repetto GM. Rare diseases in Chile: challenges and recommendations in universal health coverage context. \emph{Orphanet J Rare Dis.} 2019;14:289. doi:10.1186/s13023-019-1261-8.
+
+\bibitem{cabieses2025} Cabieses B, Obach A, Roberts A, Repetto G. Therapeutic trajectories of families with rare diseases in Chile from the perspectives of patients, carers, and healthcare workers: a qualitative study. \emph{Orphanet J Rare Dis.} 2025;20:86. doi:10.1186/s13023-025-03595-6.
+
+\bibitem{repetto2017} Repetto GM. ``Raras pero no invisibles'': \textquestiondown Por qu\'e son importantes las enfermedades poco frecuentes y qu\'e podemos hacer al respecto? \emph{Rev Chil Enferm Respir.} 2017;33(1). doi:10.4067/S0717-73482017000100001.
+
+\bibitem{faye2024} Faye F, Crocione C, Anido de Pe\~na R, Bellagambi S, Escati Pe\~naloza L, Hunter A, Jensen L, Oosterwijk C, Schoeters E, de Vicente D, Faivre L, Wilbur M, Le Cam Y, Dubief J. Time to diagnosis and determinants of diagnostic delays of people living with a rare disease: results of a Rare Barometer retrospective patient survey. \emph{Eur J Hum Genet.} 2024;32:1116--1126. doi:10.1038/s41431-024-01604-z.
+
+\bibitem{ediae2025} Ediae GU, White-Brown A, Chisholm C, Terekhov I, Seymour J, Guo J, Mitsakakis N, Sawyer SL, Boycott KM. ThinkRare: A search algorithm to identify patients with undiagnosed rare genetic disease in an electronic medical record. \emph{Genet Med.} 2025;27:101570. doi:10.1016/j.gim.2025.101570.
+
+\bibitem{zhao2026} Zhao W, Wu C, Fan Y, Qiu P, Zhang X, Sun Y, Zhou X, Zhang S, Peng Y, Wang Y, Sun X, Zhang Y, Yu Y, Sun K, Xie W. An agentic system for rare disease diagnosis with traceable reasoning. \emph{Nature.} Published online 18 February 2026. doi:10.1038/s41586-025-10097-9.
+
+\bibitem{nguengang2020} Nguengang Wakap S, Lambert DM, Olry A, Rodwell C, Gueydan C, Lanneau V, Murphy D, Le Cam Y, Rath A. Estimating cumulative point prevalence of rare diseases: analysis of the Orphanet database. \emph{Eur J Hum Genet.} 2020;28:165--173. doi:10.1038/s41431-019-0508-0.
+
+\bibitem{plannacional} Ministerio de Salud de Chile / Comisi\'on Senatorial Carolina Goic. \emph{Propuesta de Plan Nacional de Enfermedades Raras, Hu\'erfanas o Poco Frecuentes.} Santiago, Chile; 2023.
+
+\bibitem{minsaloficina} Ministerio de Salud de Chile, Divisi\'on de Prevenci\'on y Control de Enfermedades. \emph{Enfermedades raras, hu\'erfanas o poco frecuentes.} Oficina Nacional de Condiciones Cr\'onicas Complejas y Enfermedades Poco Frecuentes. \url{https://diprece.minsal.cl/enfermedades-poco-frecuentes/}. Accessed 28 April 2026.
+
+\bibitem{jensen2014} Jensen AB, Moseley PL, Oprea TI, Ellesoe SG, Eriksson R, Schmock H, Jensen PB, Jensen LJ, Brunak S. Temporal disease trajectories condensed from population-wide registry data covering 6.2 million patients. \emph{Nat Commun.} 2014;5:4022. doi:10.1038/ncomms5022.
+
+\bibitem{giannoula2018} Giannoula A, Guti\'errez-Sacrist\'an A, Bravo \'A, Sanz F, Furlong LI. Identifying temporal patterns in patient disease trajectories using dynamic time warping. \emph{Sci Rep.} 2018;8:4216. doi:10.1038/s41598-018-22578-1.
+
+\bibitem{rarediseaseuk2016} Rare Disease UK. \emph{The Rare Reality -- an insight into the patient and family experience of rare disease.} London: Rare Disease UK; 2016.
+
+\bibitem{leyerpoh} Rep\'ublica de Chile. \emph{Ley N$^{\circ}$ 21.743 -- Crea ley de enfermedades poco frecuentes, raras o hu\'erfanas (Ley ERPOH).} Promulgada el 25-abr-2025; publicada en el Diario Oficial el 8-may-2025; vigente desde el 7-jul-2025. Norma t\'ecnica del Art. 6 aprobada por Decreto 1 Exento, MINSAL, 4-feb-2026. \url{https://bcn.cl/A0TCKd}.
+
+\bibitem{leyrs} Ministerio de Salud de Chile. Ley 20.850 -- ``Ley Ricarte Soto'': sistema de protecci\'on financiera para diagn\'osticos y tratamientos de alto costo. 2015.
+
+\bibitem{benjamini1995} Benjamini Y, Hochberg Y. Controlling the false discovery rate: a practical and powerful approach to multiple testing. \emph{J R Stat Soc B.} 1995;57:289--300.
+
+\bibitem{whoicd11rd} World Health Organization. \emph{Rare diseases: frequently asked questions on ICD-11.} \url{https://www.who.int/standards/classifications/frequently-asked-questions/rare-diseases}. Accessed 28 April 2026.
+
+\bibitem{rath2015} Rath A, Olry A, Dhombres F, Brandt MM, Urbero B, Ayme S. Rare diseases in ICD11: making rare diseases visible in health information systems through appropriate coding. \emph{Orphanet J Rare Dis.} 2015;10:35. doi:10.1186/s13023-015-0251-8.
+
+\bibitem{deis} Ministerio de Salud de Chile, Departamento de Estad\'isticas e Informaci\'on en Salud (DEIS). \emph{Bases de datos GRD-IR de egresos hospitalarios, 2019--2024.} \url{https://deis.minsal.cl}.
+
+\end{thebibliography}
+
+\end{document}
