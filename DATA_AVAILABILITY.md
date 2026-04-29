@@ -31,15 +31,15 @@ This repository includes derived, publication-oriented outputs only.
 
 The following are not included:
 
-- Raw DEIS-MINSAL GRD/DRG discharge files.
+- Raw FONASA GRD/GRD-IR discharge and major ambulatory surgery files.
 - Full event-level national datasets.
 - Patient-level derived trajectory files.
 - Any file containing encrypted patient identifiers or line-level hospital trajectories.
 
 ## Source data
 
-Raw GRD/DRG discharge files should be obtained from the official DEIS-MINSAL public portal:
+Raw GRD/GRD-IR files should be obtained from the official FONASA Datos Abiertos portal:
 
-https://deis.minsal.cl
+https://datosabiertos.fonasa.cl
 
 The analysis uses publicly released, de-identified administrative hospital-discharge data. The illustrative trajectory in the manuscript is shown only at ICD-10-code and relative-time level, without calendar dates, institution sequence, sex, age, municipality, or other quasi-identifiers.

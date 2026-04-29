@@ -11,8 +11,8 @@ The paper develops an audited Orphanet--ICD-10 operational rare-disease catalogu
 ```text
 .
 ├── manuscript/
-│   ├── preprint_epof_odiseas_v2.tex
-│   └── preprint_epof_odiseas_v2.pdf
+│   ├── preprint_epof_odiseas_v3.tex
+│   └── preprint_epof_odiseas_v3.pdf
 ├── figures/
 │   ├── main/
 │   └── supplementary/
@@ -45,9 +45,9 @@ The paper develops an audited Orphanet--ICD-10 operational rare-disease catalogu
 
 ## What is not included
 
-Raw GRD/DRG discharge files from DEIS-MINSAL and patient-level derived files are **not redistributed** in this repository. The manuscript uses public, de-identified administrative data released by DEIS-MINSAL, but the raw files are large and should be obtained from the official source:
+Raw GRD/GRD-IR discharge and major ambulatory surgery files from FONASA and patient-level derived files are **not redistributed** in this repository. The manuscript uses public, de-identified administrative data released through FONASA Datos Abiertos, but the raw files are large and should be obtained from the official source:
 
-https://deis.minsal.cl
+https://datosabiertos.fonasa.cl
 
 Patient-level derived files are intentionally excluded from this public repository. The included CSV outputs are catalogue-level, association-level, or aggregate facility-level files suitable for audit and reproduction of manuscript tables/figures without exposing individual trajectories.
 
@@ -59,14 +59,14 @@ Install Python dependencies:
 pip install -r requirements.txt
 ```
 
-The included aggregate outputs and figures can be inspected directly. Full end-to-end regeneration from raw GRD/DRG discharge files requires placing the official DEIS-MINSAL source files in the original analysis layout and running the analysis scripts.
+The included aggregate outputs and figures can be inspected directly. Full end-to-end regeneration from raw GRD/GRD-IR files requires placing the official FONASA source files in the original analysis layout and running the analysis scripts.
 
 From this repository root, manuscript compilation can be checked with:
 
 ```powershell
 cd manuscript
-pdflatex -interaction=nonstopmode -halt-on-error preprint_epof_odiseas_v2.tex
-pdflatex -interaction=nonstopmode -halt-on-error preprint_epof_odiseas_v2.tex
+pdflatex -interaction=nonstopmode -halt-on-error preprint_epof_odiseas_v3.tex
+pdflatex -interaction=nonstopmode -halt-on-error preprint_epof_odiseas_v3.tex
 ```
 
 ## Citation

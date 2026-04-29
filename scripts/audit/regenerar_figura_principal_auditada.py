@@ -41,7 +41,13 @@ PREFERRED_PANEL_A_CODES = {
     "G70.0",
     "F84.2",
     "E76.2",
+    "N25.8",
 }
+
+CURATED_PANEL_A_PATIENT_ID = "98593913"
+CURATED_PANEL_A_CODE = "N25.8"
+
+DIAGNOSIS_COLS = [f"DIAGNOSTICO{i}" for i in range(1, 36)]
 
 SHORT_NAMES = {
     "E74.9": "Carb. metab.",
@@ -83,6 +89,12 @@ SHORT_NAMES = {
     "J20.9": "Bronchitis",
     "A09.0": "Infectious enteritis",
     "U07.1": "COVID-19",
+    "N17.9": "Acute kidney inj.",
+    "N13.2": "Hydronephrosis",
+    "N18.4": "CKD stage 4",
+    "Z49.0": "Dialysis care",
+    "T82.4": "Dialysis cath.",
+    "N25.8": "Tubular disorder",
 }
 
 
@@ -186,9 +198,36 @@ def load_bridge_associations(path: Path) -> pd.DataFrame:
     return associations
 
 
+def normalize_impact(impact: pd.DataFrame) -> pd.DataFrame:
+    impact = impact.copy()
+    rename = {
+        "escenario_catalogo": "escenario",
+        "eventos_grd_total": "eventos_totales_nacional",
+        "casos_odisea": "odisea_casos",
+        "epof_con_odisea": "odisea_epof_unicos",
+    }
+    impact = impact.rename(columns={k: v for k, v in rename.items() if k in impact.columns})
+    required = [
+        "escenario",
+        "eventos_totales_nacional",
+        "pacientes_grd_total",
+        "eventos_epof_principal",
+        "pacientes_epof_principal",
+        "odisea_casos",
+        "pacientes_odisea",
+        "odisea_epof_unicos",
+    ]
+    missing = [col for col in required if col not in impact.columns]
+    if missing:
+        raise ValueError(f"Impact file missing columns after normalization: {missing}")
+    for col in required[1:]:
+        impact[col] = pd.to_numeric(impact[col], errors="coerce")
+    return impact
+
+
 def load_patient_events(events_path: Path, patient_id: str) -> pd.DataFrame:
     rows = []
-    usecols = ["CIP_ENCRIPTADO", "FECHA_INGRESO", "DIAGNOSTICO1", "COD_HOSPITAL"]
+    usecols = ["CIP_ENCRIPTADO", "FECHA_INGRESO", "COD_HOSPITAL", *DIAGNOSIS_COLS]
     for chunk in pd.read_csv(
         events_path,
         sep="|",
@@ -206,14 +245,40 @@ def load_patient_events(events_path: Path, patient_id: str) -> pd.DataFrame:
     events["FECHA_INGRESO_DT"] = pd.to_datetime(
         events["FECHA_INGRESO"], format="mixed", dayfirst=True, errors="coerce"
     )
-    events["DIAGNOSTICO1"] = events["DIAGNOSTICO1"].map(clean_code)
+    for col in DIAGNOSIS_COLS:
+        if col in events.columns:
+            events[col] = events[col].map(clean_code)
     return events.sort_values("FECHA_INGRESO_DT").reset_index(drop=True)
+
+
+def event_has_code(events: pd.DataFrame, code: str) -> pd.Series:
+    diag_cols = [col for col in DIAGNOSIS_COLS if col in events.columns]
+    if not diag_cols:
+        return pd.Series(False, index=events.index)
+    return events[diag_cols].eq(clean_code(code)).any(axis=1)
 
 
 def select_panel_a_case(cases: pd.DataFrame, events_path: Path) -> tuple[pd.Series | None, pd.DataFrame]:
     pool = cases.dropna(subset=["eventos_previos", "tiempo_hasta_diagnostico_dias"]).copy()
     if pool.empty:
         return None, pd.DataFrame()
+
+    curated = pool[
+        pool["paciente_id_clean"].map(clean_patient).eq(CURATED_PANEL_A_PATIENT_ID)
+        & pool["epof_codigo"].map(clean_code).eq(CURATED_PANEL_A_CODE)
+    ].copy()
+    if not curated.empty:
+        curated = curated.sort_values(["eventos_previos", "tiempo_hasta_diagnostico_dias"])
+        for _, case in curated.iterrows():
+            events = load_patient_events(events_path, clean_patient(case["paciente_id_clean"]))
+            if events.empty:
+                continue
+            epof_idx = min(len(events) - 1, int(case["eventos_previos"]))
+            has_prior = event_has_code(events.iloc[:epof_idx], case["epof_codigo"]).any()
+            has_index = bool(event_has_code(events.iloc[[epof_idx]], case["epof_codigo"]).iloc[0])
+            if has_index and not has_prior:
+                return case, events
+
     pool["preferred"] = pool["epof_codigo"].isin(PREFERRED_PANEL_A_CODES).astype(int)
     strict = pool[
         pool["eventos_previos"].between(6, 14)
@@ -236,7 +301,7 @@ def select_panel_a_case(cases: pd.DataFrame, events_path: Path) -> tuple[pd.Seri
 
     for _, case in pool.head(80).iterrows():
         events = load_patient_events(events_path, clean_patient(case["paciente_id_clean"]))
-        if not events.empty and case["epof_codigo"] in set(events["DIAGNOSTICO1"]):
+        if not events.empty and event_has_code(events, case["epof_codigo"]).any():
             return case, events
     case = pool.iloc[0]
     return case, load_patient_events(events_path, clean_patient(case["paciente_id_clean"]))
@@ -253,8 +318,7 @@ def make_panel_a(ax, case: pd.Series | None, events: pd.DataFrame) -> None:
     first_date = events["FECHA_INGRESO_DT"].min()
     events = events.copy()
     events["days"] = (events["FECHA_INGRESO_DT"] - first_date).dt.days
-    epof_positions = events.index[events["DIAGNOSTICO1"].eq(epof)].tolist()
-    epof_idx = epof_positions[0] if epof_positions else min(len(events) - 1, int(case["eventos_previos"]))
+    epof_idx = min(len(events) - 1, int(case["eventos_previos"]))
     end_idx = min(len(events), epof_idx + 3)
     plot = events.iloc[:end_idx].copy()
 
@@ -263,32 +327,36 @@ def make_panel_a(ax, case: pd.Series | None, events: pd.DataFrame) -> None:
     ax.scatter(plot["days"], y, s=90, c=colors, zorder=3, edgecolor="white", linewidth=0.7)
     ax.plot(plot["days"], y, color="#9aa0a6", linewidth=1.2, zorder=1)
 
+    lanes = [0.30, -0.36, 0.53, -0.58]
     for i, row in plot.iterrows():
-        lane = 0.22 if i % 2 == 0 else -0.27
+        lane = lanes[i % len(lanes)]
+        event_label = epof if i == epof_idx else row["DIAGNOSTICO1"]
         ax.vlines(row["days"], 0, lane * 0.72, color="#c0c0c0", linewidth=0.8)
         ax.text(
             row["days"],
             lane,
-            label(row["DIAGNOSTICO1"], max_len=16),
+            label(event_label, max_len=16),
             ha="center",
             va="bottom" if lane > 0 else "top",
-            fontsize=7.5,
+            fontsize=7.2,
         )
 
     ax.axvline(plot.iloc[min(epof_idx, len(plot) - 1)]["days"], color="#d95f02", alpha=0.25)
-    ax.set_ylim(-0.55, 0.55)
+    ax.set_ylim(-0.86, 0.68)
     ax.set_yticks([])
     ax.set_xlabel("Days since first DRG event")
     ax.spines[["left", "right", "top"]].set_visible(False)
     ax.grid(axis="x", alpha=0.18)
     ax.text(
-        0.01,
-        0.02,
+        0.99,
+        0.96,
         f"Index RD code: {epof}; {int(case['eventos_previos'])} prior events; "
         f"{int(case['tiempo_hasta_diagnostico_dias'])} days",
         transform=ax.transAxes,
         fontsize=8,
         color="#333333",
+        ha="right",
+        va="top",
     )
 
 
@@ -296,21 +364,25 @@ def make_panel_b(ax, impact: pd.DataFrame) -> None:
     audited = impact[impact["escenario"].eq("auditado_conservador")].iloc[0]
     values = [
         int(audited["eventos_totales_nacional"]),
+        int(audited["pacientes_grd_total"]),
         int(audited["eventos_epof_principal"]),
         int(audited["pacientes_epof_principal"]),
         int(audited["odisea_casos"]),
+        int(audited["pacientes_odisea"]),
         int(audited["odisea_epof_unicos"]),
     ]
     labels = [
-        "DRG events",
+        "All GRD events",
+        "All linked patients",
         "RD-coded events",
-        "Patients with RD-coded discharges",
+        "Patients with RD-coded events",
         "Odyssey cases",
+        "Odyssey patients",
         "RD ICD-10 codes",
     ]
     ax.set_title("B. Audited national cohort funnel", loc="left", fontweight="bold")
     y = np.arange(len(values))
-    colors = ["#9aa0a6", "#59a14f", "#76b7b2", "#e15759", "#b07aa1"]
+    colors = ["#9aa0a6", "#b7b7b7", "#59a14f", "#76b7b2", "#e15759", "#ff9da7", "#b07aa1"]
     ax.barh(y, values, color=colors)
     ax.set_yticks(y)
     ax.set_yticklabels(labels)
@@ -334,15 +406,35 @@ def make_panel_c(ax, metrics: pd.DataFrame, main_codes: set[str]) -> pd.DataFram
     ax.set_title("C. Top audited Odyssey Index conditions", loc="left", fontweight="bold")
 
     y = np.arange(len(top))
-    max_index = top["indice_odisea"].max() if not top.empty else 1
-    max_cases = top["total_casos"].max() if not top.empty else 1
-    raw_scaled = top["total_casos"] / max_cases * max_index
-    ax.barh(y, raw_scaled, color="#c7c7c7", alpha=0.45, label="Raw case count (scaled)")
-    ax.barh(y, top["indice_odisea"], color="#4c78a8", label="Odyssey Index")
+    ax.barh(y, top["indice_odisea"], color="#4c78a8", height=0.64, label="Odyssey Index")
     ax.set_yticks(y)
     ax.set_yticklabels([label(code, 20).replace("\n", " ") for code in top["epof_codigo"]], fontsize=8)
     ax.set_xlabel("Index score")
-    ax.legend(fontsize=8, loc="lower right")
+    max_index = max(top["indice_odisea"].max(), 1)
+    ax.set_xlim(0, max_index * 1.24)
+    case_col_x = max_index * 1.13
+    ax.text(
+        case_col_x,
+        len(top) - 0.25,
+        "Cases",
+        ha="center",
+        va="bottom",
+        fontsize=8,
+        color="#555555",
+        fontweight="bold",
+    )
+    for yi, value in zip(y, top["total_casos"].fillna(0).astype(int)):
+        ax.text(
+            case_col_x,
+            yi,
+            f"{value:,}",
+            ha="center",
+            va="center",
+            fontsize=7.2,
+            color="#4a4a4a",
+            bbox={"boxstyle": "round,pad=0.14", "facecolor": "white", "edgecolor": "#d0d0d0", "linewidth": 0.5},
+        )
+    ax.axvline(max_index * 1.02, color="#d8d8d8", linewidth=0.8)
     ax.spines[["top", "right"]].set_visible(False)
     ax.grid(axis="x", alpha=0.2)
     return top.sort_values("indice_odisea", ascending=False)
@@ -480,11 +572,12 @@ def make_panel_d(ax, associations: pd.DataFrame) -> pd.DataFrame:
 
 def build(args: argparse.Namespace) -> None:
     out_prefix = Path(args.out_prefix)
+    out_prefix.parent.mkdir(parents=True, exist_ok=True)
     decisions = load_decisions(Path(args.decisions))
     main_codes = set(decisions.loc[decisions["decision"].isin(MAIN_DECISIONS), "cie10_codigo"])
     cases = load_cases(Path(args.cases), main_codes)
     metrics = load_metrics(Path(args.metrics), decisions)
-    impact = pd.read_csv(args.impact)
+    impact = normalize_impact(pd.read_csv(args.impact))
     associations = load_bridge_associations(Path(args.bridge_associations))
 
     panel_case, panel_events = select_panel_a_case(cases, Path(args.events))
