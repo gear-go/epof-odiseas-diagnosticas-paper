@@ -162,7 +162,7 @@ Audit plan, prioritization workpacks, clinical-validation template, the \texttt{
 This sits alongside ThinkRare (rule-based individual EMR search) and DeepRare (agentic LLM differential): our contribution is the \emph{population-level audited infrastructure} on which such individual copilots can be anchored.
 
 \item \textbf{Policy relevance for the implementation of Law 21{,}743 (Law ERPOH).}
-The audited operational catalogue, bridge-code analysis and Odyssey Index provide a reproducible technical substrate that can inform the implementation of Law 21{,}743 (Law ERPOH). For \textbf{Art. 5 -- the national rare-disease list}, the Orphanet--ICD-10 audit offers a transparent starting point for translating rare-disease entities into administrative coding rules, subject to prevalence assessment, expert deliberation and ministerial validation. For \textbf{Art. 6 -- National Registry of persons with rare diseases}, the audited catalogue may support registry design, epidemiological monitoring, case-finding support and quality-control analyses, without replacing physician-confirmed diagnosis, consent-based enrolment or the legal requirements of the registry. For \textbf{Art. 4 -- Technical Advisory Commission}, the agentic human-in-the-loop pipeline provides a methodological framework that could be reviewed, adapted and governed by the Commission. Complementarily, the work may support Law 20{,}850 (Ricarte Soto) coverage monitoring for high-cost RD, sentinel-hospital validation pilots (e.g., Hospital Exequiel Gonz\'alez Cort\'es), referral-network design and the quantitative operationalisation of Line 1 of the proposed National Plan for Rare Diseases.
+The audited operational catalogue, bridge-code analysis and Odyssey Index provide a reproducible technical substrate that can inform the implementation of Law 21{,}743 (Law ERPOH). For \textbf{Art. 5 -- the national rare-disease list}, the Orphanet--ICD-10 audit offers a transparent starting point for translating rare-disease entities into administrative coding rules, subject to prevalence assessment, expert deliberation and ministerial validation. For \textbf{Art. 6 -- National Registry of persons with rare diseases}, the audited catalogue may support registry design, epidemiological monitoring, case-finding support and quality-control analyses, without replacing physician-confirmed diagnosis, consent-based enrolment or the legal requirements of the registry. For \textbf{Art. 4 -- Technical Advisory Commission}, the agentic human-in-the-loop pipeline provides a methodological framework that could be reviewed, adapted and governed by the Commission. Complementarily, the work may support Law 20{,}850 (Ricarte Soto) coverage monitoring for high-cost RD, sentinel-hospital validation pilots, referral-network design and the quantitative operationalisation of Line 1 of the proposed National Plan for Rare Diseases.
 \end{enumerate}
 
 %====================================================================
@@ -205,7 +205,7 @@ Text-and-code matching procedure between Orphanet entity names/codes and the Chi
         \item \texttt{NO\_ORPHA\_ICD\_EVIDENCE}
         \item \texttt{MULTIPLE\_ORPHA\_MAPPING}
         \item \texttt{HIGH\_IMPACT\_NATIONAL}
-        \item \texttt{HIGH\_IMPACT\_H113130}
+        \item \texttt{HIGH\_IMPACT\_FACILITY}
     \end{itemize}
     \item Prioritization of \textbf{642 codes} by impact and mapping risk.
     \item Initial automatic decision matrix.
@@ -222,7 +222,7 @@ Scenarios: \emph{original}; \emph{audited\_conservative} (KEEP + MAP\_TO\_SPECIF
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.88\linewidth]{flux_AI_chatgpt.png}
-\caption{\textbf{Agentic + human-in-the-loop catalogue auditing pipeline.} Two parallel lanes are shown. The \emph{automated lane} (blue) freezes the original Orphanet--ICD-10 homologation (2{,}247 diseases / 642 unique ICD-10 codes), generates five auto-flags for structural and impact risk (\texttt{STRUCTURAL\_MISMATCH}, \texttt{NO\_ORPHA\_ICD\_EVIDENCE}, \texttt{MULTIPLE\_ORPHA\_MAPPING}, \texttt{HIGH\_IMPACT\_NATIONAL}, \texttt{HIGH\_IMPACT\_H113130}), prioritises the 642 codes by impact $\times$ risk and produces an initial five-state automatic decision matrix. A validation gateway hands off priority cases to the \emph{human-in-the-loop lane} (amber): a per-code clinical review package is generated (Orphanet evidence, $2 \times 2$ impact, reasoning prompts) and a specialised clinical agent plus a clinician jointly review 357 priority codes through the \texttt{validacion-clinica-epof} skill. Decisions are consolidated in \texttt{decisiones\_por\_codigo\_validado.csv}. The output node carries the final five-state \texttt{decision\_final} catalogue: \textbf{KEEP 341, MAP\_TO\_SPECIFIC\_ORPHA 93, NARROW\_DEFINITION 118, REVIEW\_CLINICAL 44, EXCLUDE 46}. The audited conservative catalogue used for the primary analysis is \textbf{434 codes / 701 rows}. The full pipeline (skill + scripts) is open-source and adaptable to Latin American ICD-10 administrative systems.}
+\caption{\textbf{Agentic + human-in-the-loop catalogue auditing pipeline.} Two parallel lanes are shown. The \emph{automated lane} (blue) freezes the original Orphanet--ICD-10 homologation (2{,}247 diseases / 642 unique ICD-10 codes), generates five auto-flags for structural and impact risk (\texttt{STRUCTURAL\_MISMATCH}, \texttt{NO\_ORPHA\_ICD\_EVIDENCE}, \texttt{MULTIPLE\_ORPHA\_MAPPING}, \texttt{HIGH\_IMPACT\_NATIONAL}, \texttt{HIGH\_IMPACT\_FACILITY}), prioritises the 642 codes by impact $\times$ risk and produces an initial five-state automatic decision matrix. A validation gateway hands off priority cases to the \emph{human-in-the-loop lane} (amber): a per-code clinical review package is generated (Orphanet evidence, $2 \times 2$ impact, reasoning prompts) and a specialised clinical agent plus a clinician jointly review 357 priority codes through the \texttt{validacion-clinica-epof} skill. Decisions are consolidated in \texttt{decisiones\_por\_codigo\_validado.csv}. The output node carries the final five-state \texttt{decision\_final} catalogue: \textbf{KEEP 341, MAP\_TO\_SPECIFIC\_ORPHA 93, NARROW\_DEFINITION 118, REVIEW\_CLINICAL 44, EXCLUDE 46}. The audited conservative catalogue used for the primary analysis is \textbf{434 codes / 701 rows}. The full pipeline (skill + scripts) is open-source and adaptable to Latin American ICD-10 administrative systems.}
 \label{fig:pipeline}
 \end{figure}
 
@@ -293,7 +293,7 @@ with weights $\alpha + \beta + \gamma + \delta = 1$. In the primary specificatio
 Pre-RD cumulative DRG weight per patient and per condition is reported as a proxy for resource-use complexity; monetary conversion is avoided given the proxy nature of \texttt{IR\_29301\_PESO}.
 
 \subsection{Sensitivity analyses}
-(i) Audited conservative vs.\ sensitivity\_no\_exclude. (ii) Inclusion of secondary diagnoses. (iii) Pediatric subset. (iv) Facility-level analysis (Hospital Exequiel Gonz\'alez Cort\'es, code 113130).
+(i) Audited conservative vs.\ sensitivity\_no\_exclude. (ii) Inclusion of secondary diagnoses. (iii) Pediatric subset. (iv) Anonymized facility-level analysis of a tertiary pediatric referral hospital in the Santiago Metropolitan Region.
 
 \subsection{Reproducibility}
 All scripts, catalogues, and templates are available in \texttt{auditoria\_catalogo\_epof/}. Main figures are regenerated with \texttt{regenerar\_figura\_principal\_auditada.py}. The public GitHub repository for this paper contains the manuscript source, scripts, audited catalogues, aggregate association tables, and figure assets~\cite{githubrepo}.
@@ -403,8 +403,8 @@ Figure~\ref{fig:main}, Panel A, displays the inpatient trajectory of a single, r
 
 \textbf{Why this case is informative.} The case is deliberately used as a transparent, non-synthetic example of the pipeline rather than as clinical proof. It shows how repeated organ-system-specific hospital coding can precede a later audited RD code by months to years. As with all GRD-based odyssey measures, the outpatient portion of the diagnostic history is invisible; the reported 990 days are therefore a lower bound on the real diagnostic delay (cf. \S\ref{sec:grd}).
 
-\subsection{Facility-level feasibility analysis: Hospital Dr.\ Exequiel Gonz\'alez Cort\'es}\label{sec:sentinel}
-To illustrate the operational translation of the national pipeline, we applied the audited RD catalogue and odyssey definitions to Hospital Dr.\ Exequiel Gonz\'alez Cort\'es, a tertiary pediatric reference center and candidate sentinel site for prospective validation. This analysis was not intended to assess national representativeness, but to demonstrate how the framework can support facility-level monitoring, case prioritization, and future clinical review of candidate diagnostic trajectories. Under the updated canonical GRD 2019--2024 source, the hospital contributed \textbf{524 primary-diagnosis RD-coded events in 395 patients}, equivalent to \textbf{2.8\%} of its GRD events. The broader notebook-equivalent odyssey definition identified \textbf{231 hospital-associated odyssey cases in 154 patients} (\textbf{12.3 cases per 1{,}000 GRD events}), while the stricter first-late-RD subset identified \textbf{101 episodes in 97 patients}, with a median observed inpatient time to first late RD coding of \textbf{216 days}. Supplementary Figure~\ref{fig:s3} illustrates how the audited catalogue, odyssey rate, leading RD diagnoses, and strict first-late-RD subset can be operationalized at facility level.
+\subsection{Facility-level feasibility analysis: anonymized pediatric use case}\label{sec:sentinel}
+To illustrate the operational translation of the national pipeline, we applied the audited RD catalogue and odyssey definitions to an anonymized tertiary pediatric referral hospital in the Santiago Metropolitan Region. This analysis is intended as a facility-level feasibility use case and should not be interpreted as a formal institutional performance assessment. Under the updated canonical GRD 2019--2024 source, the facility contributed \textbf{524 primary-diagnosis RD-coded events in 395 patients}, equivalent to \textbf{2.8\%} of its GRD events. The broader notebook-equivalent odyssey definition identified \textbf{231 facility-associated odyssey cases in 154 patients} (\textbf{12.3 cases per 1{,}000 GRD events}), while the stricter first-late-RD subset identified \textbf{101 episodes in 97 patients}, with a median observed inpatient time to first late RD coding of \textbf{216 days}. Supplementary Figure~\ref{fig:s3} illustrates how the audited catalogue, odyssey rate, leading RD diagnoses, and strict first-late-RD subset can be operationalized at facility level.
 
 \begin{figure}[H]
 \centering
@@ -517,26 +517,26 @@ We thank FONASA for publishing open GRD/GRD-IR data.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.85\linewidth]{hospital_scatter.pdf}
-\caption{\textbf{Figure S1. Facility-level position relative to all reporting facilities.} Each marker is one hospital; the horizontal axis shows audited RD-coded primary-diagnosis events, and the vertical axis shows audited diagnostic-odyssey cases. The orange marker is Hospital Dr.\ Exequiel Gonz\'alez Cort\'es (code 113130). \emph{Marker area} is scaled by total GRD events.}
+\includegraphics[width=0.85\linewidth]{hospital_scatter_medrxiv.pdf}
+\caption{\textbf{Figure S1. Facility-level position among pediatric referral facilities.} Each marker is a pediatric referral facility; the horizontal axis shows audited RD-coded primary-diagnosis events, and the vertical axis shows observed diagnostic-odyssey cases. The orange marker is the anonymized illustrative pediatric facility. \emph{Marker area} is scaled by total GRD events.}
 \label{fig:s1}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.88\linewidth]{hospital_volcano.pdf}
-\caption{\textbf{Figure S2. Facility-level bridge-code association volcano plot.} Patient-level Fisher exact tests with Benjamini--Hochberg correction were recomputed after restricting the audited RD odyssey cohort to Hospital Dr.\ Exequiel Gonz\'alez Cort\'es (code 113130). Each point is an observed bridge$\rightarrow$RD-code pair; the horizontal axis shows $\log_2$(odds ratio), the vertical axis shows $-\log_{10}$(BH q-value), and point area is proportional to the number of local patients supporting the direct pair. Blue circles are same-code recurrence patterns and orange diamonds are no-same-code bridge candidates. Singleton-supported pairs are retained as exploratory local background, while labels emphasise recurrent pairs. The local signal is dominated by expected same-code recurrence, with a small number of clinically interpretable no-same-code pairs such as E84.0$\rightarrow$E84.9, N18.5$\rightarrow$I15.1, and D57.1$\rightarrow$D57.0; interpretation is exploratory because local support is necessarily lower than in the national primary analysis.}
+\includegraphics[width=0.88\linewidth]{hospital_volcano_medrxiv.pdf}
+\caption{\textbf{Figure S2. Facility-level bridge-code association volcano plot.} Patient-level Fisher exact tests with Benjamini--Hochberg correction were recomputed after restricting the audited RD odyssey cohort to the anonymized tertiary pediatric referral hospital. Each point is an observed bridge$\rightarrow$RD-code pair; the horizontal axis shows $\log_2$(odds ratio), the vertical axis shows $-\log_{10}$(BH q-value), and point area is proportional to the number of local patients supporting the direct pair. Blue circles are same-code recurrence patterns and orange diamonds are no-same-code bridge candidates. Singleton-supported pairs are retained as exploratory local background, while labels emphasise recurrent pairs. The local signal is dominated by expected same-code recurrence, with a small number of clinically interpretable no-same-code pairs such as E84.0$\rightarrow$E84.9, N18.5$\rightarrow$I15.1, and D57.1$\rightarrow$D57.0; interpretation is exploratory because local support is necessarily lower than in the national primary analysis.}
 \label{fig:s2}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{hospital_dashboard.pdf}
-\caption{\textbf{Figure S3. Facility-level feasibility analysis -- Hospital Dr.\ Exequiel Gonz\'alez Cort\'es (audited DRG/GRD-IR 2019--2024).}
-\textbf{(A) Diagnostic-odyssey rate across hospitals -- top 10 by audited odyssey cases per 1{,}000 GRD events.} The facility (orange) is shown as a candidate sentinel pediatric center.
-\textbf{(B) Annual activity at the target hospital.} Left axis (bars): main RD-coded events and broader odyssey-amplitude counts. Right axis (line): total GRD events. The 2020 dip is consistent with COVID-driven displacement of elective activity, with audited RD-coded events subsequently recovering.
-\textbf{(C) Leading audited RD diagnoses at the hospital.} For each top entity we show total audited RD-coded events (teal) and the strict first-late-RD subset (orange). The pattern is pediatric-specific and distinct from the national top-20.
-\textbf{(D) Time to first late RD coding at the hospital.} Histogram of the strict first-late-RD subset binned in clinical intervals ($\leq 30$, 31--90, 91--180, 181--365, 1--2 years, $>2$ years).}
+\includegraphics[width=\linewidth]{hospital_dashboard_medrxiv.pdf}
+\caption{\textbf{Figure S3. Facility-level feasibility analysis -- anonymized tertiary pediatric referral hospital (audited DRG/GRD-IR 2019--2024).}
+\textbf{(A) Diagnostic-odyssey rate among pediatric referral facilities.} The anonymized illustrative facility is shown in orange.
+\textbf{(B) Aggregate facility counts.} The panel summarizes audited RD-coded primary-diagnosis events, patients, observed diagnostic-odyssey cases, and the strict first-late-RD subset.
+\textbf{(C) Leading audited RD ICD-10 codes at the facility.} For each top code we show total audited RD-coded events (teal) and the strict first-late-RD subset (orange).
+\textbf{(D) Strict first-late-RD subset profile.} The panel summarizes strict cases, patients, cases with more than one year of observed inpatient time, and cases with at least three prior events.}
 \label{fig:s3}
 \end{figure}
 
